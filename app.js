@@ -248,6 +248,10 @@
     });
   });
 
+  function setFeedback(text){
+    var feedback=document.getElementById('cartFeedback');
+    if(feedback)feedback.textContent=text||'';
+  }
   function money(number){return '$'+Number(number).toFixed(0)}
   function cartTotal(){return cart.reduce(function(sum,item){return sum+item.price*item.qty},0)}
   function openBag(){
@@ -263,13 +267,17 @@
   function addItem(name,price,exclusive){
 
     if(singleQty(exclusive,name)&&cart.some(function(item){return item.name===name})){
+      var already=name+' is one per order. It’s already in your bag.';
+      setFeedback(already);
+      toast(already);
       openBag();return false;
     }
+    var removedVault=false;
     if(exclusive==='membership'){
       const isVip=/VIP|Membership Renewal/i.test(name);
       cart=cart.filter(function(i){
         if(i.exclusive==='membership'||i.exclusive==='of')return false;
-        if(isVip&&i.exclusive==='vault')return false;
+        if(isVip&&i.exclusive==='vault'){removedVault=true;return false;}
         return true;
       });
     }
@@ -287,8 +295,10 @@
     else cart.push({name:name,price:price,qty:1,exclusive:exclusive||null});
     renderCart();
     pulseBag();
-    toast(name+' added to your bag ✓');
-    document.getElementById('cartFeedback').textContent=name+' added to your bag.';
+    var message=name+' added to your bag.';
+    if(removedVault)message=name+' added. VIP includes the 900+ vault, so Deluxe came out of your bag. You’re not paying for it twice.';
+    toast(message);
+    setFeedback(message);
     return true;
   }
   var productButtons=Array.from(document.querySelectorAll('.add-product'));
@@ -313,11 +323,10 @@
   function flashProductButton(button){
     clearTimeout(button._feedbackTimer);
     button.classList.add('is-added');
-    button.disabled=true;
     button.querySelector('.menu-v2-add-label').textContent='Added ✓';
     button.setAttribute('aria-label',button.dataset.name+' added to your bag');
     button._feedbackTimer=window.setTimeout(function(){
-      button.classList.remove('is-added');button.disabled=false;syncProductButtons();
+      button.classList.remove('is-added');syncProductButtons();
     },1050);
   }
   function pulseBag(){
@@ -329,9 +338,13 @@
   }
   productButtons.forEach(function(button){
     button.addEventListener('click',function(){
-      if(button.disabled)return;
       var added=addItem(button.dataset.name,Number(button.dataset.price),button.dataset.exclusive||null);
       if(added)flashProductButton(button);
+      else {
+        clearTimeout(button._feedbackTimer);
+        button.classList.remove('is-added');
+        syncProductButtons();
+      }
     });
   });
   document.querySelectorAll('.checkout-now').forEach(function(button){
@@ -344,9 +357,13 @@
   });
   function modifyItem(name,delta){
     var item=cart.find(function(entry){return entry.name===name});
-    if(!item|| (delta>0 && singleQty(item.exclusive,item.name)))return;
+    if(!item|| (delta>0 && singleQty(item.exclusive,item.name))){
+      if(item&&delta>0)setFeedback(item.name+' is one per order.');
+      return;
+    }
     item.qty+=delta;
     if(item.qty<=0)cart=cart.filter(function(entry){return entry!==item});
+    setFeedback('');
     renderCart();
   }
   function renderCart(){
@@ -365,7 +382,7 @@
       controls.append(minus,qty,plus);
       var subtotal=document.createElement('strong');subtotal.textContent=item.exclusive==='quote'?'Quote pending':money(item.price*item.qty);
       var remove=document.createElement('button');remove.type='button';remove.className='remove-item';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+item.name+' from bag');
-      remove.addEventListener('click',function(){cart=cart.filter(function(entry){return entry!==item});renderCart()});
+      remove.addEventListener('click',function(){cart=cart.filter(function(entry){return entry!==item});setFeedback('');renderCart()});
       var right=document.createElement('div');right.style.textAlign='right';right.append(subtotal,controls,remove);
       row.append(info,right);lines.append(row);
     });

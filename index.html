@@ -19,15 +19,9 @@
 <title>Kissed by Evie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261121-tco14-1">
-<link rel="stylesheet" href="/site-nav.css?v=20261121-clean-1">
-<link rel="stylesheet" href="/brand.css?v=20261121-clean-2">
-<link rel="stylesheet" href="/feed.css?v=20261121-clean-1">
-<link rel="stylesheet" href="/home.css?v=20261121-round4-1">
-<link rel="stylesheet" href="/stripchat-player.css?v=20261121-live-1">
-<link rel="stylesheet" href="/readable.css?v=20261121-type-1">
-<link rel="stylesheet" href="/of-card.css?v=20261121-of-1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/home-bundle.css?v=20261129-y3k-1">
 </head>
 <body class="kbe-brand">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -58,7 +52,7 @@
   </nav>
   <a class="route-cart" href="/checkout" data-route="checkout">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-13z"/><path d="M6 8 5 4H2"/><circle cx="9" cy="20" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <span class="route-cart-text">Cart</span>
+    <span class="route-cart-text">View cart</span>
     <span class="route-cart-count" hidden>0</span>
   </a>
   <button type="button" class="route-toggle" id="routeToggle" aria-label="Open menu" aria-expanded="false" aria-controls="routeMenu">
@@ -88,7 +82,15 @@
           Live now
         </p>
         <div class="live-offline" id="evieOffline">
-          <video id="evieOfflineVideo" src="/assets/video/evie-offline-loop.mp4" poster="/assets/video/evie-offline-poster.jpg" muted autoplay loop playsinline preload="auto"></video>
+          <video id="evieOfflineVideo" src="/assets/video/evie-offline-loop.mp4" width="1280" height="720" muted loop playsinline preload="none"></video>
+          <script>
+            (function () {
+              var video = document.getElementById('evieOfflineVideo');
+              function start() { video.play().catch(function () {}); }
+              if (window.requestIdleCallback) window.requestIdleCallback(start, {timeout: 2000});
+              else window.addEventListener('load', start);
+            })();
+          </script>
           <img class="live-fallback" id="evieOfflineFallback" alt="" hidden src="/assets/video/evie-offline-poster.jpg">
           <button type="button" class="live-play" id="evieOfflinePlay" hidden>Play preview</button>
           <div class="live-overlay">
@@ -139,7 +141,7 @@
     <div class="of-card-wrap">
       <a class="of-card" href="https://onlyfans.com/kissedbyevie" target="_blank" rel="noopener noreferrer" aria-label="KissedByEvie on OnlyFans">
         <div class="of-card__banner">
-          <img src="/assets/photos/evie-about-01.jpg" width="1080" height="1920" alt="KissedByEvie banner" loading="lazy" decoding="async">
+          <img src="/assets/photos/evie-about-01-640.webp" srcset="/assets/photos/evie-about-01-640.webp 640w, /assets/photos/evie-about-01-1080.webp 1080w" sizes="(max-width:720px) 100vw, 640px" width="1080" height="1920" alt="KissedByEvie banner" loading="lazy" decoding="async">
         </div>
         <div class="of-card__body">
           <span class="of-card__avatar-ring">

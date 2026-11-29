@@ -996,6 +996,13 @@ scroll-behavior:auto!important}
 .agreement-sheet .next{width:100%;margin-top:8px}
 
 #summaryAside{display:none}
+.checkout-page .step-hint,
+.checkout-page .top-note,
+.checkout-page .top-label,
+.checkout-page .total span{font-size:13px;letter-spacing:.04em}
+.checkout-page .stepper button,
+.checkout-page .trash,
+.checkout-page .see-more{min-height:44px}
 
 @media(max-width:700px){
   .experience .eyebrow{margin:6px 0 4px}

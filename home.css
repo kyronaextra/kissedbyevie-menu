@@ -61,8 +61,8 @@
 }
 .hero-offer .eyebrow{
   margin:0;
-  font:700 10px/1 var(--font-sans);
-  letter-spacing:.16em;
+  font:700 12px/1.2 var(--font-sans);
+  letter-spacing:.12em;
   text-transform:uppercase;
 }
 .hero-offer h2,.hero-offer h3{
@@ -92,8 +92,8 @@
   align-items:center;
   padding:4px 8px;
   border-radius:999px;
-  font:700 10px/1 var(--font-sans);
-  letter-spacing:.08em;
+  font:700 12px/1.2 var(--font-sans);
+  letter-spacing:.06em;
   text-transform:uppercase;
 }
 .hero-mark{

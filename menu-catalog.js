@@ -65,6 +65,28 @@ function el(tag,cls,value){
   if(value!=null)node.textContent=value;
   return node;
 }
+function iconFile(name){
+  const pack={
+    '10 pics/vids':'ten-pics-vids',
+    '20 pics/vids':'twenty-pics-vids',
+    '50 pics/vids':'fifty-pics-vids',
+    'Deluxe Dropbox (900+ vault)':'deluxe-vault',
+    'Deluxe Dropbox Today Promo':'deluxe-vault',
+    'B/G Dropbox':'bg-folder',
+    'Video Dick Rate':'dick-rating',
+    'Custom 1-min Video':'custom-one-minute',
+    'VIP 1 Month':'vip-one-month'
+  };
+  if(pack[name])return {src:'/assets/evie/product-tiles/svg/'+pack[name]+'.svg',pack:true};
+  const map={
+    'EVIE’s Picks':'spark',
+    'FaceTimes':'phone',
+    'Sexting · 10 Minutes':'chat',
+    'VIP 3 Months':'crown-platinum',
+    '1 Month GFE':'heart'
+  };
+  return {src:'/assets/icons/'+(map[name]||'spark')+'.svg',pack:false};
+}
 function menuAction(p){
   const price=Number.isFinite(p.salePrice)?p.salePrice:p.price;
   const display=p.priceDisplay||('$'+price);
@@ -91,6 +113,17 @@ function buildCard(p, section){
   if(p.todayOnly||p.salePrice===55){
     card.append(el('p','today-only-banner','Today only: $55 (was $75) + live pics/videos if you pay today'));
   }
+  const art=iconFile(p.name);
+  const top=el('div','menu-card-top');
+  const icon=el('div','menu-card-icon'+(art.pack?' is-pack-tile':''));
+  const iconImg=el('img');
+  iconImg.src=art.src;
+  iconImg.alt='';
+  iconImg.width=art.pack?96:36;
+  iconImg.height=art.pack?96:36;
+  iconImg.decoding='async';
+  iconImg.loading='lazy';
+  icon.append(iconImg);
   const info=el('div','menu-v2-info');
   if(p.badge)info.append(el('span','menu-v2-badge',p.badge));
   info.append(el('h3','card-label',p.name));
@@ -129,8 +162,12 @@ function buildCard(p, section){
   const actions=el('div','menu-actions');
   actions.append(action);
   const buy=el('div','menu-v2-buy');
-  buy.append(actions);
-  card.append(info,buy);
+  const priceRow=el('div','price-stack');
+  if(onSale&&p.wasPrice)priceRow.append(el('span','offer-was','$'+p.wasPrice));
+  priceRow.append(el('strong','offer-price',p.priceDisplay||('$'+effectivePrice)));
+  buy.append(priceRow,actions);
+  top.append(icon,info);
+  card.append(top,buy);
   return card;
 }
 

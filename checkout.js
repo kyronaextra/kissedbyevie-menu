@@ -203,10 +203,7 @@
     let urlVault = '';
     urlItems.forEach((id) => {
       if (!itemById(id)) return;
-      if (id === 'deluxe55' && !state.promoUnlocked) {
-      if (!(next > 0)) return;
-      state.promoUnlocked = true;
-    }
+      if (id === 'deluxe55' && !state.promoUnlocked) return;
       if (id === 'deluxe' || id === 'deluxe55') {
         urlVault = id;
         return;
@@ -329,9 +326,17 @@
     persistBag();
     render();
   }
+  function singleSku(item) {
+    return !!(item && (item.exclusive === 'vault' || item.exclusive === 'membership'));
+  }
   function addItem(id) {
+    const item = itemById(id);
     if ((id === 'deluxe' || id === 'deluxe55') && (state.qty.deluxe || state.qty.deluxe55)) {
-      setQty(id, 1);
+      toast('Deluxe is one per order.');
+      return;
+    }
+    if (item && singleSku(item) && state.qty[id] >= 1) {
+      toast(item.name + ' is one per order.');
       return;
     }
     setQty(id, state.qty[id] + 1);
@@ -340,6 +345,7 @@
     const extra = state.extras[index];
     if (!extra) return;
     const cap = extra.single ? 1 : catalog.maxQty;
+    if (extra.single && next > cap) toast(extra.name + ' is one per order.');
     extra.qty = Math.max(0, Math.min(cap, next));
     if (extra.qty === 0) state.extras.splice(index, 1);
     persistBag();
@@ -357,6 +363,7 @@
   }
   function catalogItemRow(item) {
     const note = priceNote(item);
+    const capped = state.qty[item.id] >= catalog.maxQty || (singleSku(item) && state.qty[item.id] >= 1);
     return '<div class="item-row' + (state.qty[item.id] ? ' is-on' : '') + '">' +
       '<div><div class="item-name">' + escapeHtml(item.name) + '</div>' +
       '<span class="item-price">' + money(item.price) + '</span>' +
@@ -364,35 +371,31 @@
       '</div><div class="stepper">' +
       '<button type="button" data-dec="' + item.id + '"' + (state.qty[item.id] === 0 ? ' disabled' : '') + ' aria-label="Remove one ' + escapeHtml(item.name) + '">−</button>' +
       '<span class="qty">' + state.qty[item.id] + '</span>' +
-      '<button type="button" data-inc="' + item.id + '"' + (state.qty[item.id] >= catalog.maxQty ? ' disabled' : '') + ' aria-label="Add one ' + escapeHtml(item.name) + '">+</button>' +
+      '<button type="button" data-inc="' + item.id + '"' + (capped ? ' disabled' : '') + ' aria-label="Add one ' + escapeHtml(item.name) + '">+</button>' +
       '</div></div>';
   }
   function renderItems() {
-    const featured = featuredCatalogItems();
-    const featuredIds = {};
-    featured.forEach((item) => { featuredIds[item.id] = true; });
-    const rest = items.filter((item) => !featuredIds[item.id] && (item.id !== 'deluxe55' || state.promoUnlocked));
-    const shown = catalogExpanded ? featured.concat(rest) : featured;
-    const rows = shown.map(catalogItemRow);
-    if (rest.length) {
-      rows.push('<button type="button" class="see-more" id="seeMoreCatalog" aria-expanded="' + (catalogExpanded ? 'true' : 'false') + '">' + (catalogExpanded ? 'SEE LESS' : 'SEE MORE >>>') + '</button>');
-    }
-    if (state.extras.length) {
-      rows.push('<p class="extra-label">Also in your bag</p>');
-      state.extras.forEach((extra, index) => {
-        const note = extra.unrecognized
-          ? 'Not on this payment link. Remove it, or message Evie to price it.'
-          : (Number(extra.bagPrice) !== extra.price ? 'Menu bag had ' + money(extra.bagPrice) + '. This payment link uses ' + money(extra.price) + '.' : '');
-        rows.push('<div class="item-row' + (extra.unrecognized ? ' is-unrecognized' : '') + '">' +
-          '<div><div class="item-name">' + escapeHtml(extra.name) + '</div>' +
-          '<span class="item-price">' + (extra.unrecognized ? 'Price not on this page' : money(extra.price)) + '</span>' +
-          (note ? '<span class="item-note">' + escapeHtml(note) + '</span>' : '') +
-          '</div><div class="stepper">' +
-          '<button type="button" data-dec-extra="' + index + '" aria-label="Remove one ' + escapeHtml(extra.name) + '">−</button>' +
-          '<span class="qty">' + extra.qty + '</span>' +
-          '<button type="button" data-inc-extra="' + index + '"' + (extra.single || extra.qty >= catalog.maxQty ? ' disabled' : '') + ' aria-label="Add one ' + escapeHtml(extra.name) + '">+</button>' +
-          '</div></div>');
+    const available = items.filter((item) => state.qty[item.id] === 0 && (item.id !== 'deluxe55' || state.promoUnlocked));
+    const bagHasLines = payableLines().length > 0 || state.extras.some((extra) => extra.qty > 0);
+    const rows = [];
+    if (!bagHasLines) {
+      const prefer = state.promoUnlocked ? ['deluxe55', 'vip1', 'bundle20'] : ['deluxe', 'vip1', 'bundle20'];
+      const featured = [];
+      prefer.forEach((id) => {
+        const item = items.find((row) => row.id === id);
+        if (item && available.some((row) => row.id === item.id)) featured.push(item);
       });
+      const featuredIds = {};
+      featured.forEach((item) => { featuredIds[item.id] = true; });
+      const rest = available.filter((item) => !featuredIds[item.id]);
+      const shown = catalogExpanded ? featured.concat(rest) : featured;
+      shown.forEach((item) => rows.push(catalogItemRow(item)));
+      if (rest.length) {
+        rows.push('<button type="button" class="see-more" id="seeMoreCatalog" aria-expanded="' + (catalogExpanded ? 'true' : 'false') + '">' + (catalogExpanded ? 'SEE LESS' : 'SEE MORE >>>') + '</button>');
+      }
+    } else if (available.length) {
+      if (catalogExpanded) available.forEach((item) => rows.push(catalogItemRow(item)));
+      rows.push('<button type="button" class="see-more" id="seeMoreCatalog" aria-expanded="' + (catalogExpanded ? 'true' : 'false') + '">' + (catalogExpanded ? 'HIDE ADD-ONS' : 'ADD SOMETHING ELSE') + '</button>');
     }
     $('itemList').innerHTML = rows.join('');
     const note = $('syncNote');
@@ -1014,7 +1017,9 @@
   function haulCard(line) {
     const listed = line.id && itemById(line.id) ? referencePrice(itemById(line.id)) : line.price;
     const old = listed > line.price ? '<span class="old-price">' + money(listed * (line.qty || 1)) + '</span>' : '';
-    const inc = line.id ? 'data-inc="' + escapeHtml(line.id) + '"' : 'data-inc-extra="' + line.extraIndex + '"';
+    const sku = line.id ? itemById(line.id) : null;
+    const capped = (sku && singleSku(sku) && line.qty >= 1) || line.qty >= catalog.maxQty;
+    const inc = (line.id ? 'data-inc="' + escapeHtml(line.id) + '"' : 'data-inc-extra="' + line.extraIndex + '"') + (capped ? ' disabled' : '');
     const dec = line.id ? 'data-dec="' + escapeHtml(line.id) + '"' : 'data-dec-extra="' + line.extraIndex + '"';
     const remove = line.id ? 'data-remove="' + escapeHtml(line.id) + '"' : 'data-remove-extra="' + line.extraIndex + '"';
     return '<div class="item-card">' +
