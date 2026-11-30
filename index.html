@@ -75,21 +75,56 @@
       </div>
     </div>
     <section class="live-stage" id="evieLive" aria-labelledby="evieLiveHeading">
-      <a class="live-banner" href="https://stripchat.com/eviesquirts" target="_blank" rel="noopener noreferrer" style="display:block;max-width:480px;margin:0 auto 14px;">
-        <img src="/assets/buttons/btn-live.jpg" alt="Live on Stripchat — Watch Live" style="width:100%;height:auto;border-radius:16px;display:block;">
-      </a>
+      <div class="live-stage-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,#0a0514,#1a0820);border:1px solid #ff4fd8;box-shadow:0 0 18px rgba(255,79,216,.45);margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;color:#fff;font:800 13px/1 Outfit,sans-serif;letter-spacing:.08em;">
+          <span style="font-size:18px;">📶</span>
+          <span>LIVE ON<br>STRIPCHAT</span>
+          <span style="width:8px;height:8px;border-radius:50%;background:#0f0;box-shadow:0 0 8px #0f0;"></span>
+        </div>
+        <a href="https://stripchat.com/eviesquirts" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(90deg,#ff2e9a,#ff6bc9);color:#fff;font:800 12px/1 Outfit,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;letter-spacing:.06em;box-shadow:0 0 12px rgba(255,46,154,.6);">WATCH LIVE ▶</a>
+      </div>
+      <div class="live-frame" id="evieLiveFrame">
+        <p class="live-badge" id="evieLiveBadge" hidden>
+          <span class="live-badge-dot" aria-hidden="true"></span>
+          Live now
+        </p>
+        <div class="live-offline" id="evieOffline">
+          <video id="evieOfflineVideo" src="/assets/video/evie-offline-loop.mp4" poster="/assets/video/evie-offline-poster.jpg" muted autoplay loop playsinline preload="auto"></video>
+          <img class="live-fallback" id="evieOfflineFallback" alt="" hidden src="/assets/video/evie-offline-poster.jpg">
+          <button type="button" class="live-play" id="evieOfflinePlay" hidden>Play preview</button>
+          <div class="live-overlay">
+            <p>Not live right now</p>
+            <a class="live-cta" id="evieLiveCta" href="https://stripchat.com/eviesquirts" target="_blank" rel="noopener noreferrer">See me on Stripchat</a>
+          </div>
+        </div>
+      </div>
     </section>
-    <div class="hero-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;max-width:640px;margin-left:auto;margin-right:auto;">
-      <a href="/menu#boutique" style="display:block;"><img src="/assets/buttons/btn-20for20.jpg" alt="20 for $20 — Try me" style="width:100%;height:auto;border-radius:18px;display:block;"></a>
-      <a href="/menu#boutique" style="display:block;"><img src="/assets/buttons/btn-vault.jpg" alt="The Vault $75 — Unlock" style="width:100%;height:auto;border-radius:18px;display:block;"></a>
-      <a href="/menu#boutique" style="display:block;"><img src="/assets/buttons/btn-vip.jpg" alt="VIP $150 — Go VIP" style="width:100%;height:auto;border-radius:18px;display:block;"></a>
+    <div class="hero-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;">
+      <article class="hero-offer" style="background:linear-gradient(180deg,#1a0a1e,#0a0514);border:1px solid #ff4fd8;border-radius:20px;padding:16px;text-align:center;box-shadow:0 0 16px rgba(255,79,216,.35);">
+        <div style="font-size:42px;margin-bottom:8px;">💖</div>
+        <h2 style="margin:0;font:800 22px/1 Outfit,sans-serif;color:#ffb6e4;letter-spacing:.04em;">20 FOR $20</h2>
+        <a href="/menu#boutique" style="display:inline-block;margin-top:12px;background:linear-gradient(90deg,#ff2e9a,#ff6bc9);color:#fff;font:700 12px/1 Outfit,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;">TRY ME →</a>
+      </article>
+      <article class="hero-offer" style="background:linear-gradient(180deg,#1a0a1e,#0a0514);border:1px solid #7af;border-radius:20px;padding:16px;text-align:center;box-shadow:0 0 16px rgba(120,180,255,.35);">
+        <div style="font-size:42px;margin-bottom:8px;">🔐</div>
+        <p style="margin:0;font:700 11px/1 Outfit,sans-serif;letter-spacing:.14em;color:#cce;">THE VAULT</p>
+        <h2 style="margin:4px 0 0;font:800 28px/1 Outfit,sans-serif;color:#fff;">$75</h2>
+        <a href="/menu#boutique" style="display:inline-block;margin-top:12px;background:linear-gradient(90deg,#ff2e9a,#ff6bc9);color:#fff;font:700 12px/1 Outfit,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;">UNLOCK →</a>
+      </article>
+      <article class="hero-offer" style="background:linear-gradient(180deg,#1a0a1e,#0a0514);border:1px solid #ff4fd8;border-radius:20px;padding:16px;text-align:center;box-shadow:0 0 16px rgba(255,79,216,.35);">
+        <div style="font-size:42px;margin-bottom:4px;">👑</div>
+        <h2 style="margin:0;font:800 26px/1 Outfit,sans-serif;color:#ffb6e4;">VIP</h2>
+        <p style="margin:2px 0 0;font:800 22px/1 Outfit,sans-serif;color:#fff;">$150</p>
+        <p style="margin:2px 0 0;font:600 11px/1 Outfit,sans-serif;color:#cce;">RENEW $60 / MO</p>
+        <a href="/menu#boutique" style="display:inline-block;margin-top:10px;background:linear-gradient(90deg,#ff2e9a,#ff6bc9);color:#fff;font:700 12px/1 Outfit,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;">GO VIP →</a>
+      </article>
     </div>
     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px;">
-      <a href="/menu#Customs" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#120814;border:1px solid #ff4fd8;border-radius:14px;padding:10px 12px;min-width:68px;text-decoration:none;color:#ffb6e4;font:700 10px/1 Outfit,sans-serif;letter-spacing:.06em;">📷<span>CUSTOMS</span></a>
-      <a href="/gallery" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#120814;border:1px solid #7af;border-radius:14px;padding:10px 12px;min-width:68px;text-decoration:none;color:#cce;font:700 10px/1 Outfit,sans-serif;letter-spacing:.06em;">🖼️<span>GALLERY</span></a>
-      <a href="/menu" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#120814;border:1px solid #ff4fd8;border-radius:14px;padding:10px 12px;min-width:68px;text-decoration:none;color:#ffb6e4;font:700 10px/1 Outfit,sans-serif;letter-spacing:.06em;">♠️<span>EXTRAS</span></a>
-      <a href="/menu#VIP" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#120814;border:1px solid #7af;border-radius:14px;padding:10px 12px;min-width:68px;text-decoration:none;color:#cce;font:700 10px/1 Outfit,sans-serif;letter-spacing:.06em;">👑<span>MEMBERSHIPS</span></a>
-      <a href="/menu" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:#120814;border:1px solid #ff4fd8;border-radius:14px;padding:10px 12px;min-width:68px;text-decoration:none;color:#ffb6e4;font:700 10px/1 Outfit,sans-serif;letter-spacing:.06em;">🎁<span>MORE</span></a>
+      <a href="/menu#Customs" style="display:block;width:72px;"><img src="/assets/buttons/icon-customs.jpg" alt="Customs" style="width:100%;height:auto;border-radius:14px;display:block;"></a>
+      <a href="/gallery" style="display:block;width:72px;"><img src="/assets/buttons/icon-gallery.jpg" alt="Gallery" style="width:100%;height:auto;border-radius:14px;display:block;"></a>
+      <a href="/menu" style="display:block;width:72px;"><img src="/assets/buttons/icon-extras.jpg" alt="Extras" style="width:100%;height:auto;border-radius:14px;display:block;"></a>
+      <a href="/menu#VIP" style="display:block;width:72px;"><img src="/assets/buttons/icon-memberships.jpg" alt="Memberships" style="width:100%;height:auto;border-radius:14px;display:block;"></a>
+      <a href="/menu" style="display:block;width:72px;"><img src="/assets/buttons/icon-more.jpg" alt="More" style="width:100%;height:auto;border-radius:14px;display:block;"></a>
     </div>
     <div class="home-hero-actions">
       <a class="kbe-next" href="/menu#boutique">See the full menu</a>
