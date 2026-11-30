@@ -51,7 +51,7 @@ $('signupForm').addEventListener('submit',async e=>{
  const email=String(values.get('email')||'').trim().toLowerCase();
  working=true;$('signupButton').disabled=true;feedback('Creating your account…');
  try {
-  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/join/',data:{ns_requested_username:username,ns_requested_role:role}}});
+  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/join/',data:{ns_requested_username:username}}});
   if(error)throw error;
   if(data.session && data.user){await createProfile(data.user,username,role);location.assign('/profile/');return;}
   feedback('Check your inbox for an email confirmation if required, then sign in. Your profile can be finished afterward.');
