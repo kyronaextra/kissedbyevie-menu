@@ -22,3 +22,7 @@ verify_jwt = true
 
 [functions.ns-resource-access]
 verify_jwt = true
+
+# Owner-authenticated model invite creation and recipient redemption.
+[functions.ns-model-invite]
+verify_jwt = true
