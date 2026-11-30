@@ -153,6 +153,12 @@
     align-items:center;
     margin:6px 0 26px;
   }
+  /* The homepage banner is one link. The two-column stage was for the old player. */
+  .live-stage:not(:has(.live-frame)){
+    display:block;
+    max-width:520px;
+    margin:6px auto 26px;
+  }
   .live-stage-head{margin:0}
   .live-stage-head h2{font-size:clamp(2rem, 3vw, 2.7rem)}
   .live-stage-head p{margin-top:8px;font-size:1.02rem}
