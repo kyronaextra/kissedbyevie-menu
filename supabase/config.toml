@@ -10,3 +10,15 @@ verify_jwt = false
 # Homepage live check. No user session; the function returns only live/offline.
 [functions.evie-stripchat-status]
 verify_jwt = false
+
+# Ko-fi is an external provider, so webhook JWT verification is disabled.
+# The function itself verifies the private Ko-fi verification token.
+[functions.ns-kofi-webhook]
+verify_jwt = false
+
+# Order creation and private resource access require real member JWTs.
+[functions.ns-order-create]
+verify_jwt = true
+
+[functions.ns-resource-access]
+verify_jwt = true
