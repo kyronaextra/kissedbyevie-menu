@@ -10,9 +10,9 @@ const sections=[
 ];
 const products=[
   {section:'Bundles',name:'10 pics/vids',price:10,
-   description:'Ten pics and vids. That’s the taste.'},
+   description:'Ten pics and vids. Just a taste.'},
   {section:'Bundles',name:'20 pics/vids',price:20,badge:'JUST A TASTE',
-   description:'Twenty. Yes, it’s hard. That’s the point.'},
+   description:'a little more.'},
   {section:'Bundles',name:'50 pics/vids',price:50,
    description:'Fifty pics and vids — full videos, mostly videos.'},
   {section:'Bundles',name:'B/G Dropbox',price:35,
