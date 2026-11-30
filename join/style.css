@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--bg:#08060c;--panel:#180f1d;--text:#f7effa;--muted:#c4b4c7;--pink:#ff4aa7;--cyan:#8ceeff;--line:#67415c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 48rem 30rem at 83% 12%,#321332 0%,transparent 65%),radial-gradient(ellipse 36rem 28rem at -20% 110%,#16262b 0%,transparent 65%),var(--bg);color:var(--text);font:400 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}
+a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,50px);border-bottom:1px solid #42263d;background:rgba(10,6,14,.85)}
+.brand{text-decoration:none;font-size:13px;letter-spacing:.16em;font-weight:900}.brand span{color:var(--pink)}
+.back-link{font-size:13px;color:#ffd1ea;text-underline-offset:4px}
+.shell{max-width:960px;margin:auto;min-height:85vh;padding:clamp(22px,5vw,64px) 18px 36px;display:grid;align-content:start;gap:20px}
+.intro{text-align:center}.intro h1{font-size:clamp(34px,7vw,61px);letter-spacing:-.045em;line-height:1.04;margin:12px 0}
+.intro p:not(.overline){color:var(--muted);max-width:460px;margin:0 auto}.pink{color:var(--pink)}
+.overline{font-size:11px;letter-spacing:.18em;color:var(--cyan);font-weight:800;margin:0 0 8px}
+.glass{width:min(100%,540px);margin:0 auto;padding:clamp(20px,4vw,38px);border:1px solid #6a3763;border-radius:24px;background:linear-gradient(147deg,rgba(51,23,52,.94),rgba(19,13,26,.98));box-shadow:0 18px 55px #0009,0 0 22px #b32b6630}
+.glass h2{font-size:clamp(25px,5vw,33px);margin:0 0 17px;letter-spacing:-.03em}
+.choices{display:grid;gap:12px}.choice{display:flex;align-items:center;gap:15px;text-align:left;width:100%;min-height:88px;padding:17px;border-radius:16px;border:1px solid #79506d;background:rgba(16,10,20,.8);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+.choice:hover,.choice:focus-visible{border-color:var(--pink);transform:translateY(-1px)}.choice strong{display:block;font-size:17px}.choice small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.choice-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;background:#43223d;color:#ffb1d7;font-size:26px}
+.choice.guest .choice-icon{color:var(--cyan);background:#173038}.arrow{margin-left:auto;color:var(--pink);font-size:23px}
+.small-back{border:0;background:none;color:var(--cyan);padding:0 0 20px}.muted{color:var(--muted);font-size:14px;margin-top:-8px}
+.form{display:grid;gap:17px}.form label{font-size:13px;font-weight:700;display:grid;gap:8px}
+.form input:not([type=checkbox]),.form textarea,.form select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #81577a;border-radius:12px;background:#110d17;color:var(--text);font-size:16px}
+.form textarea{resize:vertical;min-height:114px}.form input::placeholder,.form textarea::placeholder{color:#a995af}
+.form .check{display:flex;align-items:flex-start;gap:11px;font-size:12px;font-weight:500;line-height:1.55;color:var(--muted)}
+.check input{width:18px;height:18px;accent-color:var(--pink);flex:none;margin-top:1px}
+.primary{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(106deg,#d82d87,#ff5fb5);color:#fff;border:1px solid #ffb4dc;border-radius:14px;font-weight:800;box-shadow:0 6px 20px #ba206244}.primary:hover{filter:brightness(1.1)}
+.subnote{font-size:12px;color:var(--muted);text-align:center}
+.bottom-links{display:flex;justify-content:center;gap:13px;align-items:center;color:var(--muted);font-size:13px}
+.bottom-links button{border:0;background:none;color:#ffd1e9;text-decoration:underline;padding:7px}.bottom-links a{color:var(--cyan)}
+.status{width:min(100%,540px);margin:0 auto;padding:14px;border-radius:11px;background:#272032;border:1px solid #86618c;font-size:14px;line-height:1.55}
+.shell footer{text-align:center;color:#958a9d;font-size:11px;margin-top:15px}
+@media(min-width:750px){.shell{padding-top:70px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
