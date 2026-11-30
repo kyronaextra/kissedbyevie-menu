@@ -27,5 +27,11 @@ services:
         source: /tip
         destination: /tip/index.html
       - type: rewrite
+        source: /join
+        destination: /join/index.html
+      - type: rewrite
+        source: /profile
+        destination: /profile/index.html
+      - type: rewrite
         source: /blog
         destination: /blog/index.html
