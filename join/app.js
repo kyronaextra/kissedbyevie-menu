@@ -11,9 +11,10 @@ function feedback(value,bad) { const e=$('status'); e.textContent=value;e.hidden
 function message(error) {const v=String(error?.message||'Please try again.');return v.length>180?'Unable to continue. Please try again.':v;}
 function choose(value) {
  role=core.signupRole(value);
+ if(role==='model') { location.assign('https://t.me/kissedbyevie');return; }
  if(role==='guest') { location.href='/menu#boutique';return; }
- $('signupTitle').textContent=role==='model'?'Start your model profile.':'Keep it simple.';
- $('signupDescription').textContent=role==='model'?'Create your login first. Make your page yours right after.':'A free account and a private space. That’s it.';
+ $('signupTitle').textContent='Keep it simple.';
+ $('signupDescription').textContent='A free account and a private space. That’s it.';
  show('signupPanel');
 }
 function fallbackName(user) {return 'user_'+user.id.replace(/-/g,'').slice(0,12);}
