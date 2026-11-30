@@ -79,6 +79,7 @@ $('modelSignup').addEventListener('submit',async event=>{
    currentUser=data.user;
    show('existingAccount');
    feedback('Account created. Finish activating your approved profile.');
+   working=false;disable($('modelSignupButton'),false);
    await redeem();
    return;
   }
