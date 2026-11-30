@@ -27,5 +27,17 @@ services:
         source: /tip
         destination: /tip/index.html
       - type: rewrite
+        source: /model-invite
+        destination: /model-invite/index.html
+      - type: rewrite
+        source: /model-invite-admin
+        destination: /model-invite-admin/index.html
+      - type: rewrite
+        source: /join
+        destination: /join/index.html
+      - type: rewrite
+        source: /profile
+        destination: /profile/index.html
+      - type: rewrite
         source: /blog
         destination: /blog/index.html

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08060c"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'self';form-action 'self';script-src 'self' https://cdn.jsdelivr.net;style-src 'self';connect-src https://cmjhecwwjoeqpcownkol.supabase.co;img-src 'self';upgrade-insecure-requests">
+<title>Model Invites · Private Studio</title><link rel="stylesheet" href="/join/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script defer src="/member-config.js"></script><script defer src="/model-invite-admin/app.js"></script></head>
+<body><header class="topbar"><a class="brand" href="/">NIGHTSHIFT <span>✧</span></a><a class="back-link" href="/admin.html">Control room</a></header>
+<main class="shell">
+<div class="intro"><p class="overline">FOUNDER ONLY</p><h1>Model invites<span class="pink">.</span></h1><p>They DM you first. You approve. The chat gets their private signup link.</p></div>
+<section id="loginPanel" class="glass" aria-labelledby="loginHeading">
+ <h2 id="loginHeading">Studio sign in</h2>
+ <p class="muted">Use an existing approved administrator account.</p>
+ <form id="adminLogin" class="form"><label>Email<input type="email" name="email" required autocomplete="email"></label>
+ <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+ <button type="submit" class="primary" id="adminLoginButton">Sign in ↗</button></form>
+</section>
+<section id="studioPanel" class="glass" hidden aria-labelledby="studioHeading">
+ <button id="signOut" class="small-back" type="button">Sign out</button>
+ <h2 id="studioHeading">Approve a model.</h2>
+ <p class="muted">Only approve people you've spoken with in your Telegram chat.</p>
+ <form id="inviteForm" class="form">
+  <label>Telegram username<input type="text" name="handle" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="33"></label>
+  <details><summary>Connected Telegram bot (optional)</summary>
+   <p class="muted">If they have started your connected bot, enter their verified numeric chat ID. Otherwise, leave this blank and share the link in your personal Telegram chat.</p>
+   <label>Telegram chat ID<input type="text" name="chatId" inputmode="numeric" autocomplete="off" placeholder="Optional — bot chat ID"></label>
+  </details>
+  <button type="submit" class="primary" id="approveButton">Approve & create private link</button>
+ </form>
+ <section id="inviteResult" hidden aria-label="Private invitation">
+  <h2>Your invite is ready.</h2>
+  <p class="muted" id="deliveryStatus"></p>
+  <p id="inviteLink" class="status" aria-label="Signup link"></p>
+  <button type="button" id="copyInvite" class="primary">Copy signup link</button>
+  <a id="sendInvite" href="#" target="_blank" rel="noopener noreferrer" class="choice invite-send">Send in Telegram ↗</a>
+  <p class="subnote">Valid for 7 days. Single use. Do not post this link publicly.</p>
+ </section>
+</section>
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+<footer>The invite gives access to model signup, not automatic publishing or paid-content privileges.</footer>
+</main></body></html>

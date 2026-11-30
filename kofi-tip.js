@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var PANEL_SRC = 'https://ko-fi.com/eviesquirts/?hidefeed=true&widget=true&embed=true';
+  var PANEL_SRC = 'https://ko-fi.com/kissedbyevie/?hidefeed=true&widget=true&embed=true';
   var AGE_KEY = 'evie-age-confirmed-v2';
 
   function menuPath() {

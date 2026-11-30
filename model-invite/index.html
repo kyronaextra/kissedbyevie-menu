@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08060c"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'self';form-action 'self';script-src 'self' https://cdn.jsdelivr.net;style-src 'self';img-src 'self' data:;connect-src https://cmjhecwwjoeqpcownkol.supabase.co;upgrade-insecure-requests">
+<title>Private Model Signup · NIGHTSHIFT</title>
+<link rel="stylesheet" href="/join/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script defer src="/member-config.js"></script>
+<script defer src="/join/core.js"></script>
+<script defer src="/model-invite/app.js"></script>
+</head><body>
+<header class="topbar"><a class="brand" href="/">NIGHTSHIFT <span>✧</span></a><a class="back-link" href="https://t.me/kissedbyevie" target="_blank" rel="noopener noreferrer">Telegram ↗</a></header>
+<main class="shell">
+ <div class="intro"><p class="overline">PRIVATE INVITATION</p><h1>You're invited<span class="pink">.</span></h1><p>Make your own space. Make it yours.</p></div>
+ <section class="glass" id="modelPanel" aria-labelledby="modelHeading">
+ <p class="overline">MODEL ONBOARDING</p>
+ <h2 id="modelHeading">Create your account.</h2>
+ <p class="muted">Only personally approved model applicants receive this link. You'll customize your profile next.</p>
+ <section id="needsInvite" hidden><p>This invitation is missing or invalid. DM <a href="https://t.me/kissedbyevie" target="_blank" rel="noopener noreferrer">@kissedbyevie</a> on Telegram for a private signup link.</p></section>
+ <section id="newAccount" hidden>
+  <form id="modelSignup" class="form">
+   <label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,30}" minlength="3" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="yourusername"></label>
+   <label>Email address<input name="email" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+   <label>Password<input name="password" required type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="8+ characters"></label>
+   <label class="check"><input type="checkbox" name="adult" required><span>I'm 18 or older. Age and identity verification may be required before creator features are activated.</span></label>
+   <button type="submit" class="primary" id="modelSignupButton">Create model profile ↗</button>
+  </form>
+ </section>
+ <section id="existingAccount" hidden><p class="muted">Already signed in? Use this account to activate your approved model profile.</p><button type="button" class="primary" id="redeemInvite">Activate my profile ↗</button></section>
+ <section id="returningAccount" hidden><p class="muted">Have an account already? Sign in to use this invitation.</p>
+ <form id="modelLogin" class="form"><label>Email address<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="modelLoginButton">Sign in & continue</button></form></section>
+ <p class="subnote">A model profile does not grant permission to publish restricted content or sell until required verification is complete.</p>
+ </section>
+ <div id="status" role="status" aria-live="polite" class="status" hidden></div>
+ <div class="bottom-links"><button id="switchSignup" type="button">Create an account</button><span>·</span><button id="switchLogin" type="button">I already have an account</button></div>
+ <footer>18+ · Private invitation · No public profile until approved</footer>
+</main></body></html>

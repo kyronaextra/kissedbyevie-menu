@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08060c">
+<meta name="description" content="Create a client account, contact us on Telegram about model signup, or browse as a guest.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob:; connect-src https://cmjhecwwjoeqpcownkol.supabase.co; upgrade-insecure-requests">
+<title>Join · NIGHTSHIFT</title>
+<link rel="stylesheet" href="/join/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script defer src="/member-config.js"></script><script defer src="/join/core.js"></script><script defer src="/join/app.js"></script>
+</head><body><header class="topbar"><a class="brand" href="/">NIGHTSHIFT <span>✧</span></a><a class="back-link" href="/menu#boutique">Browse as guest</a></header>
+<main class="shell">
+<div class="intro"><p class="overline">YOUR OWN LITTLE CORNER</p><h1>Hey, stranger<span class="pink">.</span></h1><p>Here to explore or build your own space? Pick what brings you here.</p></div>
+<section class="glass" id="choosePanel" aria-labelledby="chooseTitle"><p class="overline">STEP 01 / 02</p><h2 id="chooseTitle">What brings you here?</h2>
+<div class="choices" role="group" aria-label="Your account type">
+<a class="choice" data-role="model" href="https://t.me/kissedbyevie" target="_blank" rel="noopener noreferrer"><span class="choice-icon">✧</span><span><strong>I am a model</strong><small>DM me on Telegram!</small></span><span class="arrow">↗</span></a>
+<button type="button" class="choice" data-role="client"><span class="choice-icon">♡</span><span><strong>I am a client</strong><small>Just the basics. Your private account.</small></span><span class="arrow">↗</span></button>
+<a class="choice guest" href="/menu#boutique"><span class="choice-icon">◌</span><span><strong>Just browsing..</strong><small>No sign-up. Stay anonymous.</small></span><span class="arrow">↗</span></a></div></section>
+<section class="glass" id="signupPanel" hidden aria-labelledby="signupTitle"><button type="button" id="backToRoles" class="small-back">← Back</button><p class="overline">STEP 02 / 02</p><h2 id="signupTitle">Make it official.</h2><p id="signupDescription" class="muted"></p>
+<form id="signupForm" class="form">
+<label>Username<input type="text" name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="yourusername"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>
+<label class="check"><input type="checkbox" name="adult" required><span>I'm 18 or older. Further verification is required for restricted features.</span></label>
+<button type="submit" class="primary" id="signupButton">Create account ↗</button></form>
+<p class="subnote">Creating an account is free. Your profile starts private.</p></section>
+<section class="glass" id="loginPanel" hidden aria-labelledby="loginTitle"><button type="button" id="backFromLogin" class="small-back">← Back</button><h2 id="loginTitle">Welcome back.</h2>
+<form id="loginForm" class="form"><label>Email address<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in ↗</button></form>
+<p class="subnote">Already use the original member account? <a href="/account.html">Use the existing member login.</a></p></section>
+<div id="status" role="status" aria-live="polite" class="status" hidden></div>
+<div class="bottom-links"><button id="showLogin" type="button">Already a member? Sign in</button><span>·</span><a href="/menu#boutique">Skip for now</a></div>
+<footer>18+ community · Your privacy matters · No paid access granted by signup</footer>
+</main></body></html>
