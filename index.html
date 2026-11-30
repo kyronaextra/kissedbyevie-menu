@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/stripchat-player.css?v=20261121-live-1">
 <link rel="stylesheet" href="/readable.css?v=20261121-type-1">
 <link rel="stylesheet" href="/of-card.css?v=20261121-of-1">
+<link rel="stylesheet" href="/offer.css">
 </head>
 <body class="kbe-brand">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -84,6 +85,7 @@
       <a href="/menu#boutique" style="display:block;"><img src="/assets/buttons/btn-vault.png" alt="The Vault $75" style="width:100%;height:auto;display:block;"></a>
       <a href="/menu#boutique" style="display:block;"><img src="/assets/buttons/btn-vip.png" alt="VIP $150" style="width:100%;height:auto;display:block;"></a>
     </div>
+    <button type="button" class="free-dropbox-btn" id="openFreeDropbox">Free Dropbox Offer</button>
     <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 8px;max-width:480px;">
       <a href="/menu#Customs" style="display:block;width:68px;"><img src="/assets/buttons/icon-customs.jpg" alt="Customs" style="width:100%;height:auto;display:block;border-radius:12px;"></a>
       <a href="/gallery" style="display:block;width:68px;"><img src="/assets/buttons/icon-gallery.jpg" alt="Gallery" style="width:100%;height:auto;display:block;border-radius:12px;"></a>
@@ -235,6 +237,23 @@
     <a href="/disclosure.html">Disclosure</a>
   </nav>
 </footer>
+<div class="offer-modal" id="freeDropboxModal" hidden>
+  <div class="offer-modal-backdrop" id="closeFreeDropbox"></div>
+  <div class="offer-modal-panel" role="dialog" aria-modal="true" aria-labelledby="freeDropboxTitle">
+    <button type="button" class="offer-modal-close" id="closeFreeDropboxBtn" aria-label="Close">×</button>
+    <span class="offer-kicker">Limited Offer</span>
+    <h2 id="freeDropboxTitle">Get a Free Dropbox!</h2>
+    <p class="offer-lead">Get $25–$50 for signing up for SoFi banking & Robinhood.</p>
+    <p>I personally love using these to invest my money and do digital banking online. Ever since I closed my local branch that was locking my card constantly, I’m happier than ever trading crypto and having a digital wallet.</p>
+    <p><strong>You and I both get $25–$50, so sign up and I’ll give you a free Dropbox too!</strong></p>
+    <div class="offer-links">
+      <a class="offer-btn" href="https://www.sofi.com/invite/money?gcp=16a1d46d-0b57-4872-90ac-1d2ddc65f0e1&isAliasGcp=false&siid=78f8aaf7-d647-487b-98fa-05a49d182016" target="_blank" rel="noopener noreferrer">Sign up for SoFi</a>
+      <a class="offer-btn" href="https://join.robinhood.com/hood-8e192df3d" target="_blank" rel="noopener noreferrer">Sign up for Robinhood</a>
+    </div>
+    <p class="offer-note">After you sign up and get the bonus, DM me on Telegram or X with a screenshot and I’ll send your free Dropbox.</p>
+    <p class="offer-fine">Affiliate links — we both earn a bonus when you qualify. Terms apply on their sites.</p>
+  </div>
+</div>
 <script src="/age-gate.js?v=20261121-round3-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -242,6 +261,7 @@
 <script src="/stripchat-player.js?v=20261121-live-1"></script>
 <script src="/feed.js?v=20261121-clean-1"></script>
 <script src="/reviews.js?v=20261121-round3-2"></script>
+<script src="/offer.js"></script>
 <script>
 (function(){
   var box=document.getElementById('feedSignin');
