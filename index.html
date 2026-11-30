@@ -29,7 +29,13 @@
 <link rel="stylesheet" href="/readable.css?v=20261121-type-1">
 <link rel="stylesheet" href="/of-card.css?v=20261121-of-1">
 <link rel="stylesheet" href="/offer.css">
-<style>img,video{max-width:100%;height:auto}</style>
+<style>
+img,video{max-width:100%;height:auto}
+.live-stage,.hero-cards,.home-hero-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 12px}
+.live-stage .kbe-next,.hero-cards .kbe-next,.home-hero-actions .kbe-next,.home-hero-actions .home-ghost,.free-dropbox-btn{width:min(100%,280px);box-sizing:border-box;justify-content:center}
+.facetime-promo{margin:22px auto 8px}
+.facetime-promo video{display:block;width:100%;height:auto;object-fit:contain}
+</style>
 </head>
 <body class="kbe-brand">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -79,10 +85,10 @@
     <section class="live-stage" id="evieLive" aria-labelledby="evieLiveHeading">
       <a class="kbe-next" href="https://stripchat.com/eviesquirts" target="_blank" rel="noopener noreferrer">Watch live on Stripchat</a>
     </section>
-    <div class="hero-cards" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:620px;margin:16px auto;">
+    <div class="hero-cards">
       <a class="kbe-next" href="/menu#boutique">20 for $20</a>
-      <a class="home-ghost" href="/menu#boutique">The vault · $75</a>
-      <a class="home-ghost" href="/menu#boutique">VIP · $150</a>
+      <a class="kbe-next" href="/menu#boutique">The vault · $75</a>
+      <a class="kbe-next" href="/menu#boutique">VIP · $150</a>
     </div>
     <button type="button" class="free-dropbox-btn" id="openFreeDropbox">Free Dropbox Offer</button>
     <div class="home-hero-actions">
