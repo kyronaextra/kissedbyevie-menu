@@ -30,7 +30,8 @@ async function ensureProfile(user){
  const {data,error}=await sb.from('ns_profiles').select('*').eq('user_id',user.id).maybeSingle();
  if(error)throw error;
  if(data)return data;
- const role=user.user_metadata?.ns_requested_role==='model'?'model':'client';
+ // Public signup cannot self-declare a model role. Only server-approved invites can upgrade it.
+ const role='client';
  let name;try{name=core.normalizeUsername(user.user_metadata?.ns_requested_username);}catch{name=randomName(user);}
  const item={user_id:user.id,username:name,account_type:role,display_name:name,is_public:false,moderation_status:'pending'};
  let {data:created,error:insertError}=await sb.from('ns_profiles').insert(item).select('*').single();
