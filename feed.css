@@ -127,3 +127,23 @@
 .feed-post .body{margin:0 0 12px;white-space:pre-wrap;font-size:1.05rem;line-height:1.5}
 .feed-photos img{width:100%;height:auto;border-radius:14px;display:block;object-fit:cover;max-height:520px}
 .feed-sticker{display:none} /* decorative stickers stay off the feed layout */
+
+/* Embedded X card. The replica keeps its own dark-mode styles; this frame
+   only keeps it inside the glass post down to a 320px viewport. */
+.feed-list > .feed-post{min-width:0;max-width:100%}
+.feed-x-card{min-width:0;max-width:100%;margin:0 0 12px}
+.feed-x-card > div{
+  width:100% !important;
+  max-width:min(550px, 100%) !important;
+  box-shadow:0 0 0 1px rgba(255,196,229,.28),0 16px 36px rgba(0,0,0,.35);
+}
+.feed-x-actions{
+  flex-wrap:wrap !important;
+  max-width:min(425px, 100%) !important;
+  row-gap:8px;
+}
+@media (max-width:420px){
+  .feed-post:has(.feed-x-card){padding-left:12px;padding-right:12px}
+  .feed-x-card > div{padding:12px !important}
+  .feed-x-actions{justify-content:flex-start !important;column-gap:14px}
+}

@@ -58,7 +58,8 @@ async function loadPosts(){
 }
 
 function render(posts, adminToken){
-  list.replaceChildren();
+  const kept=[...list.querySelectorAll('[data-static-feed]')];
+  list.replaceChildren(...kept);
   posts.forEach(post=>{
     const art=document.createElement('article');
     art.className='feed-post'+(post.pinned?' is-pinned':'');
