@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Sale hero</title>
+<style>
+  :root { --bg:#0e0d0f; --card:#17161a; --line:rgba(255,255,255,.12); --text:#f6f3f4; --muted:#a39aa0; --pink:#e25b90; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 system-ui,sans-serif; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  .top { display:flex; align-items:center; justify-content:space-between; height:56px; padding:0 16px; }
+  .word { font:600 14px/1 Georgia,serif; letter-spacing:.04em; }
+  .cart { font-size:14px; border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  .hero { position:relative; height:360px; margin:0 16px; border-radius:8px; overflow:hidden; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 18%; }
+  .hero figcaption { position:absolute; left:0; right:0; bottom:0; padding:24px 16px 16px; background:linear-gradient(transparent,#0e0d0f); }
+  .hero h1 { margin:0; font:32px/1.1 Georgia,serif; font-weight:500; }
+  .sale { margin:8px 16px 0; font-size:14px; color:var(--pink); }
+  .shop { display:flex; align-items:center; justify-content:center; height:48px; margin:16px; border-radius:8px; background:var(--pink); color:#1a0a12; font-weight:700; }
+  h2 { margin:8px 16px 8px; font:20px/1.2 Georgia,serif; font-weight:500; }
+  .row { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 16px 8px; }
+  .row::-webkit-scrollbar { display:none; }
+  .card { flex:0 0 240px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .card p { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  .was { color:var(--muted); text-decoration:line-through; margin-right:8px; font-size:14px; }
+  .now { font-size:20px; }
+  .pay { margin:24px 16px 32px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .chips span { border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; }
+  ol { margin:0; padding-left:20px; color:var(--muted); }
+  ol li { margin:0 0 8px; }
+  .note { margin:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <span class="word">KissedByEvie</span>
+    <a class="cart" href="/checkout">View cart</a>
+  </header>
+  <figure class="hero">
+    <img src="/assets/photos/evie-about-01-640.webp" width="640" height="1138" alt="KissedByEvie">
+    <figcaption><h1>KissedByEvie</h1></figcaption>
+  </figure>
+  <p class="sale">Today only, ends at midnight PT</p>
+  <a class="shop" href="#bundles">Shop the sale</a>
+  <h2 id="bundles">Bundles</h2>
+  <div class="row">
+    <article class="card">
+      <h3>10 pics/vids</h3>
+      <p>Ten pics and vids. That’s the taste.</p>
+      <div><s class="was">$10</s><span class="now">$5</span></div>
+    </article>
+    <article class="card">
+      <h3>20 pics/vids</h3>
+      <p>Twenty. Yes, it’s hard. That’s the point.</p>
+      <div><s class="was">$20</s><span class="now">$15</span></div>
+    </article>
+    <article class="card">
+      <h3>50 pics/vids</h3>
+      <p>Fifty pics and vids, mostly videos.</p>
+      <div><s class="was">$50</s><span class="now">$45</span></div>
+    </article>
+    <article class="card">
+      <h3>Deluxe Dropbox</h3>
+      <p>Today only: $55 (was $75) + live pics if u pay today</p>
+      <div><s class="was">$75</s><span class="now">$55</span></div>
+    </article>
+    <article class="card">
+      <h3>VIP 1 Month</h3>
+      <p>Priority messages, casual FaceTimes, and me actually replying.</p>
+      <div><span class="now">$150</span></div>
+    </article>
+  </div>
+  <section class="pay">
+    <h2>How to pay</h2>
+    <div class="chips"><span>Venmo</span><span>Cash App</span><span>PayPal</span><span>Amazon e-gift</span></div>
+    <ol>
+      <li>Pick one method.</li>
+      <li>Copy the handle or the amount, then send the total.</li>
+      <li>Come back and add your payment screenshot.</li>
+    </ol>
+  </section>
+  <p class="note"><a href="https://onlyfans.com/kissedbyevie">OnlyFans trial</a></p>
+</body>
+</html>

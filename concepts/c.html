@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C · Tabbed storefront</title>
+<style>
+  :root { --bg:#0e0d0f; --card:#17161a; --line:rgba(255,255,255,.12); --text:#f6f3f4; --muted:#a39aa0; --pink:#e25b90; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 system-ui,sans-serif; }
+  .bar { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:16px 16px 0; }
+  .bar h1 { margin:0 0 8px; font:20px/1.2 Georgia,serif; font-weight:500; }
+  .sale { margin:0 0 8px; color:var(--pink); font-size:14px; }
+  .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; }
+  .tabs button { flex:0 0 auto; min-height:40px; padding:0 12px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); font:600 14px/1 system-ui,sans-serif; }
+  .tabs button[aria-selected="true"] { border-color:var(--pink); color:var(--pink); }
+  main { padding:16px; }
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; min-height:420px; display:flex; flex-direction:column; }
+  .card p { flex:1; }
+  .card.wide { grid-column:1 / -1; }
+  h2 { margin:0 0 8px; font-size:16px; font-weight:600; }
+  p { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  .was { color:var(--muted); text-decoration:line-through; margin-right:8px; }
+  .now { font-size:20px; }
+  .banner { margin:0 0 8px; padding:8px; border-radius:8px; background:#141316; border:1px solid var(--line); font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .chips span { border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; }
+  ol { margin:0; padding-left:20px; color:var(--muted); }
+  ol li { margin:0 0 8px; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <h1>KissedByEvie</h1>
+    <p class="sale">Today only, ends at midnight PT</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="bundles">Bundles</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="vault">Vault</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="vip">VIP</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pay">Pay</button>
+    </div>
+  </header>
+  <main>
+    <section class="panel on" id="bundles" role="tabpanel">
+      <div class="grid">
+        <article class="card">
+          <h2>10 pics/vids</h2>
+          <p>Ten pics and vids. That’s the taste.</p>
+          <div><s class="was">$10</s><span class="now">$5</span></div>
+        </article>
+        <article class="card">
+          <h2>20 pics/vids</h2>
+          <p>Twenty. Yes, it’s hard.</p>
+          <div><s class="was">$20</s><span class="now">$15</span></div>
+        </article>
+        <article class="card">
+          <h2>50 pics/vids</h2>
+          <p>Fifty, mostly videos.</p>
+          <div><s class="was">$50</s><span class="now">$45</span></div>
+        </article>
+        <article class="card">
+          <h2>B/G Dropbox</h2>
+          <p>17+ files.</p>
+          <div><span class="now">$35</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="panel" id="vault" role="tabpanel" hidden>
+      <article class="card wide">
+        <p class="banner">Today only: $55 (was $75) + live pics if u pay today</p>
+        <h2>Deluxe Dropbox</h2>
+        <p>900+ in the vault. One payment, lifetime access.</p>
+        <div><s class="was">$75</s><span class="now">$55</span></div>
+      </article>
+      <div class="grid" style="margin-top:8px">
+        <article class="card"><h2>EVIE’s Picks</h2><p>20+ files.</p><div><span class="now">$35</span></div></article>
+        <article class="card"><h2>Video Dick Rate</h2><p>30 secs + teasers.</p><div><span class="now">$35</span></div></article>
+      </div>
+    </section>
+    <section class="panel" id="vip" role="tabpanel" hidden>
+      <div class="grid">
+        <article class="card"><h2>VIP 1 Month</h2><p>Priority messages and casual FaceTimes.</p><div><span class="now">$150</span></div></article>
+        <article class="card"><h2>VIP 3 Months</h2><p>Three months, then $60 a month.</p><div><span class="now">$300</span></div></article>
+        <article class="card wide"><h2>1 Month GFE</h2><p>Not full VIP. Does not include the vault.</p><div><span class="now">$70</span></div></article>
+        <article class="card"><h2>Customs</h2><p>One minute, your idea.</p><div><span class="now">from $85</span></div></article>
+        <article class="card"><h2>FaceTime</h2><p>For fans with a bundle or VIP.</p><div><span class="now">from $55</span></div></article>
+      </div>
+    </section>
+    <section class="panel" id="pay" role="tabpanel" hidden>
+      <div class="chips"><span>Venmo</span><span>Cash App</span><span>PayPal</span><span>Amazon e-gift</span></div>
+      <ol>
+        <li>Pick one method.</li>
+        <li>Copy the handle or the amount, then send the total.</li>
+        <li>Come back and add your payment screenshot.</li>
+      </ol>
+      <p style="margin-top:24px"><a href="https://onlyfans.com/kissedbyevie" style="color:#a39aa0">OnlyFans trial</a></p>
+    </section>
+  </main>
+<script>
+document.querySelectorAll('.tabs button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = true; p.classList.remove('on'); });
+    btn.setAttribute('aria-selected', 'true');
+    var panel = document.getElementById(btn.dataset.tab);
+    panel.hidden = false;
+    panel.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
