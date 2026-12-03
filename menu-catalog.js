@@ -26,11 +26,13 @@ const products=[
    description:'EVIE’s Picks — 20+ files.'},
   {section:'Bundles',name:'Video Dick Rate',price:35,
    description:'Video dick rate, 30 secs + teasers.'},
-  {section:'Customs',name:'Custom 1-min Video',price:85,priceDisplay:'from $85',
-   description:'Starting at $85. One minute, your idea. Subject to discount or extra charges.'},
-  {section:'FaceTime',name:'FaceTimes',price:55,priceDisplay:'from $55',
-   description:'FaceTimes starting at $55. Only for fans who’ve bought a bundle or have VIP.',
+  {section:'Customs',name:'Custom 1-min Video',price:75,priceDisplay:'from $75',
+   description:'Starting at $75. One minute, your idea. Subject to discount or extra charges.'},
+  {section:'FaceTime',name:'FaceTimes',price:85,priceDisplay:'$85',
+   description:'FaceTime, $85 for 10 minutes. Clients only.',
    rule:FACE_TIME_RULE},
+  {section:'FaceTime',name:'Live Snap sessions',price:40,priceDisplay:'from $40',
+   description:'Live Snap sessions from $40.'},
   {section:'FaceTime',name:'Sexting · 10 Minutes',price:55,unit:'text only',
    description:'Sexting starting at $55 for 10 mins.'},
   {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',badge:'VIP · ONE MONTH',
@@ -48,7 +50,7 @@ const products=[
 ];
 const notes={
   Bundles:['Every delivery also comes with your free OnlyFans link.'],
-  Customs:['Customs starting at $85, subject to discount or extra charges. Give me a real idea and I’ll get into it. Nothing starts until I agree.'],
+  Customs:['Customs starting at $75, subject to discount or extra charges. Give me a real idea and I’ll get into it. Nothing starts until I agree.'],
   FaceTime:[FACE_TIME_RULE,'Live things get scheduled with me. I confirm the time before you pay. Don’t send money for a live without a confirmed time.'],
   VIP:['1 Month is $150. Renews at $60/month.',FACE_TIME_RULE]
 };
@@ -81,6 +83,7 @@ function iconFile(name){
   const map={
     'EVIE’s Picks':'spark',
     'FaceTimes':'phone',
+    'Live Snap sessions':'phone',
     'Sexting · 10 Minutes':'chat',
     'VIP 3 Months':'crown-platinum',
     '1 Month GFE':'heart'

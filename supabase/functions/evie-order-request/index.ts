@@ -55,13 +55,14 @@ const CHECKOUT_ITEMS: {id: string; name: string; cents: number}[] = [
   {id: "bg", name: "B/G Dropbox", cents: 3500},
   {id: "picks", name: "EVIE\u2019s Picks", cents: 3500},
   {id: "dickrate", name: "Video Dick Rate", cents: 3500},
-  {id: "custom1", name: "Custom 1-min Video", cents: 8500},
+  {id: "custom1", name: "Custom 1-min Video", cents: 7500},
   {id: "vip1", name: "VIP 1 Month", cents: 15000},
   {id: "vip3", name: "VIP 3 Months", cents: 30000},
 ];
 const CHECKOUT_EXTRAS: {name: string; cents: number; single?: boolean}[] = [
   {name: "1 Month GFE", cents: 7000, single: true},
-  {name: "FaceTimes", cents: 5500},
+  {name: "FaceTimes", cents: 8500},
+  {name: "Live Snap sessions", cents: 4000},
   {name: "Sexting \u00b7 10 Minutes", cents: 5500},
   {name: "GFE", cents: 7000, single: true},
   {name: "Custom Photo Set \u00b7 5 Photos", cents: 4500},
@@ -73,7 +74,7 @@ const CHECKOUT_EXTRAS: {name: string; cents: number; single?: boolean}[] = [
   {name: "Voice Note", cents: 1000},
   {name: "Sexting \u00b7 15 Minutes", cents: 4000},
   {name: "Sexting \u00b7 30 Minutes", cents: 7500},
-  {name: "Live Snap Show \u00b7 2 Minutes", cents: 3500},
+  {name: "Live Snap Show \u00b7 2 Minutes", cents: 4000},
   {name: "Live Snap Show \u00b7 4 Minutes", cents: 6000},
 ];
 const PROOF_BUCKET = "evie-payment-proofs";

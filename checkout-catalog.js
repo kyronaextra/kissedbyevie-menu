@@ -42,7 +42,7 @@
       {id: 'bg', name: 'B/G Dropbox', price: 35, storefrontName: 'B/G Dropbox', storefrontPrice: 35},
       {id: 'picks', name: 'EVIE\u2019s Picks', price: 35, storefrontName: 'EVIE\u2019s Picks', storefrontPrice: 35},
       {id: 'dickrate', name: 'Video Dick Rate', price: 35, storefrontName: 'Video Dick Rate', storefrontPrice: 35},
-      {id: 'custom1', name: 'Custom 1-min Video', price: 85, storefrontName: 'Custom 1-min Video', storefrontPrice: 85},
+      {id: 'custom1', name: 'Custom 1-min Video', price: 75, storefrontName: 'Custom 1-min Video', storefrontPrice: 75},
       {id: 'vip1', name: 'VIP 1 Month', price: 150, storefrontName: 'VIP 1 Month', storefrontPrice: 150, exclusive: 'membership'},
       {id: 'vip3', name: 'VIP 3 Months', price: 300, storefrontName: 'VIP 3 Months', storefrontPrice: 300, exclusive: 'membership'}
     ],
@@ -61,7 +61,8 @@
     },
     extras: [
       {name: '1 Month GFE', price: 70, exclusive: 'membership', single: true},
-      {name: 'FaceTimes', price: 55},
+      {name: 'FaceTimes', price: 85},
+      {name: 'Live Snap sessions', price: 40},
       {name: 'Sexting \u00b7 10 Minutes', price: 55}
     ]
   };
