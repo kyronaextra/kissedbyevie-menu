@@ -71,6 +71,7 @@
     return item.price;
   }
   function priceNote(item) {
+    if (item.listPrice != null && Number(item.listPrice) !== Number(item.price)) return '';
     const listed = referencePrice(item);
     if (listed === item.price) return '';
     return 'Menu lists ' + money(listed) + '. This payment link uses ' + money(item.price) + '.';
