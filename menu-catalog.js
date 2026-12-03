@@ -80,7 +80,7 @@ function appendTeaser(card, p, section){
   if(!src)return;
   const wrap=el('div','card-teaser');
   const img=el('img','card-teaser-img');
-  img.src=src;img.alt='';img.loading='lazy';img.decoding='async';
+  img.src=src;img.alt='Preview photo for a custom from Evie';img.loading='lazy';img.decoding='async';
   img.width=640;img.height=800;
   wrap.append(img);
   card.append(wrap);

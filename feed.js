@@ -64,7 +64,7 @@ function render(posts, adminToken){
     art.className='feed-post'+(post.pinned?' is-pinned':'');
     art.dataset.id=post.id;
     const head=document.createElement('header');head.className='feed-post-head';
-    const av=document.createElement('img');av.className='feed-avatar';av.src='/assets/photos/evie-gallery-15.webp';av.alt='';av.width=42;av.height=42;
+    const av=document.createElement('img');av.className='feed-avatar';av.src='/assets/photos/evie-gallery-15.webp';av.alt='Evie';av.width=42;av.height=42;
     const by=document.createElement('div');by.className='feed-byline';
     const name=document.createElement('p');name.className='feed-author';name.textContent='Evie';
     const when=document.createElement('p');when.className='feed-when';when.textContent=fmtWhen(post.created_at);

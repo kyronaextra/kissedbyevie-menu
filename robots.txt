@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /account.html
+Disallow: /editor.html
+Disallow: /bot-studio.html
+Disallow: /neon-preview.html
+Disallow: /admin.html
+
+Sitemap: https://kissedbyevie.com/sitemap.xml
