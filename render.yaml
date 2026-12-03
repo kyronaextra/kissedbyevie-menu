@@ -1,5 +1,5 @@
 # Static site. Clean paths are real directories (menu/index.html and the
-# same for checkout, gallery, and about), so Render can serve /menu and
+# same for checkout, gallery, about, and hey), so Render can serve /menu and
 # /menu/ without a catch-all rewrite. These rewrites cover hosts that do
 # not map a directory index onto the slashless path. Existing files such
 # as /checkout.html win over rules, because Render skips a rule when a
@@ -29,3 +29,6 @@ services:
       - type: rewrite
         source: /blog
         destination: /blog/index.html
+      - type: rewrite
+        source: /hey
+        destination: /hey/index.html
