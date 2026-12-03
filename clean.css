@@ -1,0 +1,164 @@
+/* Quiet luxury pass. One accent, thin borders, no candy clutter.
+   Spacing: 8 / 16 / 24 / 32. Type: 14, 16, 20, 32. */
+:root{
+  --lux-bg:#0c0b0d;
+  --lux-card:#141316;
+  --lux-line:rgba(255,255,255,.14);
+  --lux-text:#f4f1f3;
+  --lux-muted:#b7b0b6;
+  --lux-pink:#e45b93;
+  --lux-space:16px;
+}
+html,body{background:#0c0b0d !important;background-image:none !important;color:var(--lux-text)}
+body{font-family:Georgia,"Times New Roman",serif !important}
+.kbe-backdrop,.y3k-decor,.menu-num,.home-hero-sparkle,.hero-mark,.tiny-stars,.cloud,
+.stage-art,.vault-butterfly,.menu-v2-badge{display:none !important}
+.route-nav{
+  background:#0c0b0d !important;
+  background-image:none !important;
+  border-bottom:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.route-cart{
+  background:transparent !important;
+  background-image:none !important;
+  color:var(--lux-text) !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  min-height:40px !important;
+}
+.route-menu a[aria-current="page"]{
+  background:transparent !important;
+  color:var(--lux-pink) !important;
+  box-shadow:none !important;
+}
+
+.home-page{max-width:720px;padding:16px 16px 32px}
+.home-hero-copy{margin:8px 0 16px}
+.home-hero-avatar{width:48px;height:48px}
+.home-hero-copy h1{font-size:32px !important;line-height:1.15 !important;font-style:normal;color:#fff;text-shadow:none !important;margin:0 0 8px}
+.home-hero-copy p{font-size:16px;line-height:1.4;color:var(--lux-muted);margin:0}
+.bundle-sale-line{margin:8px 0 0 !important;font-size:14px !important;color:var(--lux-pink) !important;white-space:nowrap}
+.live-stage{margin:0 0 24px}
+.live-stage-head p,.live-stage-mark{display:none}
+.live-stage-head h2{font-size:20px;font-style:normal;color:#fff;text-shadow:none}
+.live-frame{
+  max-height:180px;border-radius:8px !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+}
+.hero-cards{display:grid;gap:8px;margin:0 0 16px}
+.hero-offer,.hero-offer--vip,.hero-offer--deluxe,.hero-offer--sweet{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  padding:16px !important;
+  gap:8px;
+}
+.hero-offer::after{display:none !important}
+.hero-offer .eyebrow,.hero-offer .badge,.hero-offer .blurb,.hero-offer .menu-v2-rule{display:none !important}
+.hero-offer h2{font-size:20px !important;font-style:normal;color:#fff}
+.hero-offer .price{font-size:16px}
+.today-only-banner{
+  position:static !important;
+  display:block;
+  margin:0 0 8px !important;
+  padding:8px !important;
+  border-radius:8px;
+  background:#1c1a1e !important;
+  color:var(--lux-text) !important;
+  font:14px/1.35 Georgia,serif !important;
+  box-shadow:none !important;
+}
+.hero-cta,.home-hero-actions .kbe-next{
+  min-height:44px;width:100%;
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  color:#1a0a12 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+  font-size:16px !important;
+}
+.home-hero-actions{display:grid;gap:8px;margin:0 0 24px}
+.home-hero-actions .home-ghost{
+  min-height:44px;border:1px solid var(--lux-line);border-radius:8px;
+  justify-content:center;color:var(--lux-text);background:transparent
+}
+.home-social{gap:16px;margin:0}
+.of-card,.of-card-wrap{border-radius:8px}
+.of-card{box-shadow:none !important;border:1px solid var(--lux-line) !important;background:#141316 !important}
+
+.y3k-hero{display:none !important}
+.boutique-top{margin:8px 0 16px;text-align:left}
+.boutique-top .eyebrow,.menu-welcome{display:none !important}
+#boutique .boutique-top h2,.boutique-top h2{
+  font:32px/1.15 Georgia,serif !important;
+  font-style:normal !important;
+  text-shadow:none !important;
+  filter:none !important;
+  margin:0 0 8px !important;
+}
+#boutique .boutique-top>p{font-size:16px !important;color:var(--lux-muted) !important;margin:0 !important}
+#boutique,#boutique.boutique-section{background:transparent !important;background-image:none !important;padding:16px !important}
+#boutique .menu-v2-card,#boutique .product-card{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  padding:16px !important;
+}
+#boutique .menu-v2-card::before,#boutique .product-card::before{display:none !important}
+#boutique .card-label,#boutique .menu-v2-card h3{font:20px/1.3 Georgia,serif !important;color:#fff !important}
+#boutique .menu-v2-desc{font-size:16px !important;color:var(--lux-muted) !important}
+#boutique .offer-price{color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:20px !important;text-shadow:none !important}
+#boutique .offer-was{color:var(--lux-muted);font-size:14px}
+#boutique .add-product,#boutique .menu-actions .offer-btn{
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+  color:#1a0a12 !important;
+  min-height:44px !important;
+  font-size:16px !important;
+}
+#boutique .menu-jump-chip{
+  background:transparent !important;
+  border:1px solid var(--lux-line) !important;
+  color:var(--lux-text) !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+}
+.menu-card-icon{display:none !important}
+.menu-v2-features,.menu-v2-fine{display:none !important}
+.menu-order-panel{display:none !important}
+.payments{background:transparent !important}
+.pay-chip{background:transparent;border:1px solid var(--lux-line);border-radius:8px;box-shadow:none}
+
+.checkout-page{background:#0c0b0d !important}
+.checkout-page .wizard-shell,.checkout-page .payment-detail,.checkout-page .item-card{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+}
+.checkout-page .next,.checkout-page .pay-copy{
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  color:#1a0a12 !important;
+  border-radius:8px !important;
+}
+.checkout-page h1,.checkout-page h2{font-family:Georgia,serif;text-shadow:none}
+@media(max-width:430px){
+  .hero-cards{grid-template-columns:1fr}
+  .hero-offer--deluxe{grid-column:auto}
+  .live-frame{max-height:160px}
+  #boutique .menu-calm-grid{grid-template-columns:1fr !important}
+}

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild binary site assets from assets-src/*.b64 using the manifest.
 
-Used as the Render build command, and at static-server startup if files
-are missing or their sha256 does not match. Stdlib only.
+The live Render service has an empty build command, so the decoded files
+are committed. Run this when the manifest changes, then commit the outputs.
+Stdlib only.
 """
 from __future__ import annotations
 

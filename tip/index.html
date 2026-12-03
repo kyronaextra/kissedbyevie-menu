@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100712">
-  <meta name="description" content="Leave Evie a tip on Ko-fi. Optional, and appreciated.">
+  <meta name="description" content="Leave Evie a tip on Ko-fi.">
   <meta property="og:title" content="Tip Evie | Kissed by Evie">
   <meta property="og:image" content="https://kissedbyevie-menu.onrender.com/assets/brand/og-image.jpg">
   <link rel="canonical" href="https://kissedbyevie-menu.onrender.com/tip">
@@ -18,8 +18,52 @@
   <link rel="stylesheet" href="/site-nav.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/y3k.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/brand.css?v=20261121-clean-2">
-  <link rel="stylesheet" href="/kofi-tip.css?v=20261121-clean-2">
+  <link rel="stylesheet" href="/kofi-tip.css?v=20261129-kofi-widget-2">
   <link rel="stylesheet" href="/readable.css?v=20261129-y3k-1">
+  <style>
+    /* Aesthetic Ko-fi widget — matches dark velvet + metal-pink brand */
+    .kofi-widget-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 0;
+      height: 640px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 46, 154, 0.55);
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(255, 79, 216, 0.18), transparent 50%),
+        linear-gradient(145deg, rgba(13, 6, 20, 0.96), rgba(0, 0, 0, 0.98));
+      box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.14),
+        0 0 24px rgba(255, 79, 216, 0.22),
+        0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .kofi-widget-container::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c0c0c0, #ff6bc9, #fff, #ff2e9a, transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .kofi-widget-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 22px;
+    }
+    @media (max-width: 480px) {
+      .kofi-widget-container {
+        height: 580px;
+        margin-top: 16px;
+      }
+    }
+  </style>
 </head>
 <body class="kbe-brand">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -60,11 +104,16 @@
 <main class="tip-page">
   <div class="kofi-card kbe-glass">
     <h1 id="tipHeading" class="kofi-lead">If I made your night, spoil me a little.</h1>
-    <p class="sub">Optional, and appreciated. Tips go through Ko-fi.</p>
-    <p class="kofi-hero">
-      <a class="primary-btn kofi-open kbe-next" href="https://ko-fi.com/eviesquirts" target="_blank" rel="noopener noreferrer">Tip me on Ko-fi <span aria-hidden="true">↗</span></a>
-    </p>
-    <p class="kofi-next">Buying something? The <a href="/menu#boutique">menu</a> and <a href="/checkout">checkout</a> are right here.</p>
+
+    <!-- Aesthetic Ko-fi widget -->
+    <div class="kofi-widget-container">
+      <iframe 
+        src="https://ko-fi.com/kissedbyevie/?hidefeed=true&widget=true&embed=true&preview=true" 
+        title="Support Evie on Ko-fi"
+        loading="lazy" 
+        allowfullscreen>
+      </iframe>
+    </div>
   </div>
 </main>
 <footer class="route-footer">
