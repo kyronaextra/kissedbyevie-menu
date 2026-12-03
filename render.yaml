@@ -4,6 +4,25 @@
 # not map a directory index onto the slashless path. Existing files such
 # as /checkout.html win over rules, because Render skips a rule when a
 # resource already exists at that path.
+#
+# The live service srv-dbdrvukipgvc739uev90 is not blueprint-managed.
+# Dashboard today: build command empty, publish directory ".", and this
+# file's routes and headers are ignored. Set these on the service after
+# the owner says to deploy, or decoded logos and these cache rules never
+# apply:
+#   Build command: python3 scripts/decode-assets.py
+#   Publish directory: .
+#   Headers (more specific paths first):
+#     /assets/*  Cache-Control: public, max-age=31536000, immutable
+#     /*.css     Cache-Control: public, max-age=604800
+#     /*.js      Cache-Control: public, max-age=604800
+#     /*.webp    Cache-Control: public, max-age=31536000, immutable
+#     /*.svg     Cache-Control: public, max-age=31536000, immutable
+#     /          Cache-Control: public, max-age=0, must-revalidate
+#     /menu      Cache-Control: public, max-age=0, must-revalidate
+#     /menu/     Cache-Control: public, max-age=0, must-revalidate
+#     /checkout  Cache-Control: public, max-age=0, must-revalidate
+#     /checkout/ Cache-Control: public, max-age=0, must-revalidate
 services:
   - type: web
     name: kissedbyevie-menu

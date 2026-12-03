@@ -9,52 +9,50 @@ const sections=[
   {id:'VIP',title:'VIP',jump:'VIP'}
 ];
 const products=[
-  {section:'Bundles',name:'10 pics/vids',price:10,
+  {section:'Bundles',name:'10 pics/vids',price:10,tier:'light',image:'/assets/photos/evie-gallery-04.jpg',
    description:'Ten pics and vids. Just a taste.'},
-  {section:'Bundles',name:'20 pics/vids',price:20,badge:'JUST A TASTE',
+  {section:'Bundles',name:'20 pics/vids',price:20,tier:'mid',image:'/assets/photos/evie-menu-03.jpg',
    description:'a little more.'},
-  {section:'Bundles',name:'50 pics/vids',price:50,
+  {section:'Bundles',name:'50 pics/vids',price:50,tier:'mid',image:'/assets/photos/evie-menu-02.jpg',
    description:'Fifty pics and vids — full videos, mostly videos.'},
-  {section:'Bundles',name:'B/G Dropbox',price:35,
+  {section:'Bundles',name:'B/G Dropbox',price:35,tier:'light',image:'/assets/photos/evie-gallery-06.jpg',
    description:'B/G Dropbox with 17+ files.'},
-  {section:'Bundles',name:'Deluxe Dropbox (900+ vault)',price:75,salePrice:55,wasPrice:75,group:'vault',badge:'BEST VALUE',todayOnly:true,
+  {section:'Bundles',name:'Deluxe Dropbox (900+ vault)',price:75,salePrice:55,wasPrice:75,group:'vault',todayOnly:true,tier:'hero',mark:'Best value',image:'/assets/photos/evie-featured-01.jpg',
    description:'The whole vault. 900+ pics and videos. One payment, lifetime access. Live pics/videos thrown in if you pay today.',
    note:'One Dropbox per order.',bagName:'Deluxe Dropbox Today Promo'},
-  {section:'Bundles',name:'Deluxe Dropbox Today Promo',price:55,group:'vault',badge:'TODAY ONLY',promoOnly:true,
+  {section:'Bundles',name:'Deluxe Dropbox Today Promo',price:55,group:'vault',promoOnly:true,
    description:'Same 900+ vault, today’s price + live pics/videos if you pay today.'},
-  {section:'Bundles',name:'EVIE’s Picks',price:35,
+  {section:'Bundles',name:'EVIE’s Picks',price:35,tier:'light',image:'/assets/photos/evie-gallery-08.jpg',
    description:'EVIE’s Picks — 20+ files.'},
-  {section:'Bundles',name:'Video Dick Rate',price:35,
+  {section:'Bundles',name:'Video Dick Rate',price:35,tier:'light',image:'/assets/photos/evie-gallery-10.jpg',
    description:'Video dick rate, 30 secs + teasers.'},
-  {section:'Customs',name:'Custom 1-min Video',price:85,priceDisplay:'from $85',
-   description:'Starting at $85. One minute, your idea. Subject to discount or extra charges.'},
-  {section:'FaceTime',name:'FaceTimes',price:55,priceDisplay:'from $55',
-   description:'FaceTimes starting at $55. Only for fans who’ve bought a bundle or have VIP.',
+  {section:'Customs',name:'Custom 1-min Video',price:75,priceDisplay:'from $75',tier:'mid',image:'/assets/photos/evie-gallery-13.jpg',
+   description:'Starting at $75. One minute, your idea. Subject to discount or extra charges.'},
+  {section:'FaceTime',name:'FaceTimes',price:85,priceDisplay:'$85',tier:'hero',mark:'Clients only',image:'/assets/photos/evie-gallery-21.webp',
+   description:'FaceTime, $85 for 10 minutes. Clients only.',
    rule:FACE_TIME_RULE},
-  {section:'FaceTime',name:'Sexting · 10 Minutes',price:55,unit:'text only',
+  {section:'FaceTime',name:'Live Snap sessions',price:40,priceDisplay:'from $40',tier:'mid',image:'/assets/photos/evie-menu-04.jpg',
+   description:'Live Snap sessions from $40.'},
+  {section:'FaceTime',name:'Sexting · 10 Minutes',price:55,unit:'text only',tier:'mid',image:'/assets/photos/evie-menu-05.jpg',
    description:'Sexting starting at $55 for 10 mins.'},
-  {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',badge:'VIP · ONE MONTH',
+  {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',tier:'hero',mark:'Membership',image:'/assets/photos/evie-gallery-15.webp',
    description:'One month. Priority messages, casual FaceTimes, and me actually replying. Renews at $60/month.',
    features:['One month of VIP','The 900+ vault','Priority messages and calls','Renews at $60/month'],
    rule:FACE_TIME_RULE},
-  {section:'VIP',name:'VIP 3 Months',price:300,group:'membership',badge:'BEST VALUE',
+  {section:'VIP',name:'VIP 3 Months',price:300,group:'membership',tier:'hero',mark:'Best value',image:'/assets/photos/evie-featured-02.jpg',
    description:'Three months for $300, then $60/month.',
    features:['Three months of VIP','The 900+ vault','Priority messages and calls','Then $60/month'],
    rule:FACE_TIME_RULE},
-  {section:'VIP',name:'1 Month GFE',price:70,group:'membership',
+  {section:'VIP',name:'1 Month GFE',price:70,group:'membership',tier:'hero',image:'/assets/photos/evie-gallery-18.webp',
    description:'1 Month GFE. Priority replies, daily content, casual calls.',
    features:['Daily Snaps and clips','Priority replies','Casual calls only'],
    note:'This is not full VIP and does not include the vault.'}
 ];
 const notes={
   Bundles:['Every delivery also comes with your free OnlyFans link.'],
-  Customs:['Customs starting at $85, subject to discount or extra charges. Give me a real idea and I’ll get into it. Nothing starts until I agree.'],
+  Customs:['Customs starting at $75, subject to discount or extra charges. Give me a real idea and I’ll get into it. Nothing starts until I agree.'],
   FaceTime:[FACE_TIME_RULE,'Live things get scheduled with me. I confirm the time before you pay. Don’t send money for a live without a confirmed time.'],
   VIP:['1 Month is $150. Renews at $60/month.',FACE_TIME_RULE]
-};
-const TEASERS={
-  'Customs':'/assets/photos/evie-gallery-13.jpg',
-  'Custom 1-min Video':'/assets/photos/evie-gallery-13.jpg'
 };
 const root=document.getElementById('boutiqueCatalog');
 if(!root)return;
@@ -65,34 +63,64 @@ function el(tag,cls,value){
   if(value!=null)node.textContent=value;
   return node;
 }
+function iconFile(name){
+  const pack={
+    '10 pics/vids':'ten-pics-vids',
+    '20 pics/vids':'twenty-pics-vids',
+    '50 pics/vids':'fifty-pics-vids',
+    'Deluxe Dropbox (900+ vault)':'deluxe-vault',
+    'Deluxe Dropbox Today Promo':'deluxe-vault',
+    'B/G Dropbox':'bg-folder',
+    'Video Dick Rate':'dick-rating',
+    'Custom 1-min Video':'custom-one-minute',
+    'VIP 1 Month':'vip-one-month'
+  };
+  if(pack[name])return {src:'/assets/evie/product-tiles/svg/'+pack[name]+'.svg',pack:true};
+  const map={
+    'EVIE’s Picks':'spark',
+    'FaceTimes':'phone',
+    'Live Snap sessions':'phone',
+    'Sexting · 10 Minutes':'chat',
+    'VIP 3 Months':'crown-platinum',
+    '1 Month GFE':'heart'
+  };
+  return {src:'/assets/icons/'+(map[name]||'spark')+'.svg',pack:false};
+}
 function menuAction(p){
-  const price=Number.isFinite(p.salePrice)?p.salePrice:p.price;
+  const quote=window.EVIE_SALE&&window.EVIE_SALE.quote(p.name);
+  const price=quote?quote.price:(Number.isFinite(p.salePrice)?p.salePrice:p.price);
   const display=p.priceDisplay||('$'+price);
   const request=p.section==='Customs'||(p.name&&/custom/i.test(p.name));
   return {label:(request?'Request · ':'Add · ')+display,variant:'btn-primary'};
 }
-function isCustomsCard(p, section){
-  return section==='Customs'||/custom/i.test((p&&p.name)||'');
-}
-function appendTeaser(card, p, section){
-  if(!isCustomsCard(p, section))return;
-  const src=TEASERS[p.name];
-  if(!src)return;
+function appendTeaser(card, p){
+  if(!p.image)return;
   const wrap=el('div','card-teaser');
   const img=el('img','card-teaser-img');
-  img.src=src;img.alt='';img.loading='lazy';img.decoding='async';
-  img.width=640;img.height=800;
+  img.src=p.image;img.alt='';img.loading='lazy';img.decoding='async';
+  img.width=800;img.height=1000;
   wrap.append(img);
+  if(p.tier==='hero'&&p.mark)wrap.append(el('span','tier-badge',p.mark));
   card.append(wrap);
 }
 function buildCard(p, section){
-  const card=el('article','product-card menu-v2-card card-calm'+(p.badge||p.todayOnly?' featured':''));
-  appendTeaser(card,p,section);
+  const card=el('article','product-card menu-v2-card card-calm tier-'+(p.tier||'mid'));
+  appendTeaser(card,p);
   if(p.todayOnly||p.salePrice===55){
     card.append(el('p','today-only-banner','Today only: $55 (was $75) + live pics/videos if you pay today'));
   }
+  const art=iconFile(p.name);
+  const top=el('div','menu-card-top');
+  const icon=el('div','menu-card-icon'+(art.pack?' is-pack-tile':''));
+  const iconImg=el('img');
+  iconImg.src=art.src;
+  iconImg.alt='';
+  iconImg.width=art.pack?96:36;
+  iconImg.height=art.pack?96:36;
+  iconImg.decoding='async';
+  iconImg.loading='lazy';
+  icon.append(iconImg);
   const info=el('div','menu-v2-info');
-  if(p.badge)info.append(el('span','menu-v2-badge',p.badge));
   info.append(el('h3','card-label',p.name));
   if(p.unit)info.append(el('p','menu-v2-unit',p.unit));
   info.append(el('p','menu-v2-desc',p.description));
@@ -104,8 +132,10 @@ function buildCard(p, section){
   if(p.note)info.append(el('p','menu-v2-fine',p.note));
   if(p.rule)info.append(el('p','menu-v2-rule',p.rule));
 
-  const onSale=Number.isFinite(p.salePrice);
-  const effectivePrice=onSale?p.salePrice:p.price;
+  const quote=window.EVIE_SALE&&window.EVIE_SALE.quote(p.name);
+  const onSale=quote?quote.onSale:Number.isFinite(p.salePrice);
+  const effectivePrice=quote?quote.price:(onSale?p.salePrice:p.price);
+  const wasPrice=quote&&quote.onSale?quote.list:p.wasPrice;
   const cta=menuAction(p);
   const action=el('button','offer-btn add-product btn '+cta.variant);
   action.type='button';
@@ -113,6 +143,7 @@ function buildCard(p, section){
   action.dataset.price=String(effectivePrice);
   action.dataset.cta=cta.label;
   if(p.group)action.dataset.exclusive=p.group;
+  if(wasPrice)action.dataset.listPrice=String(wasPrice);
   action.append(el('span','menu-v2-add-label',cta.label));
   action.setAttribute('aria-label',cta.label+': '+(p.bagName||p.name)+'. Adds to your bag for review.');
 
@@ -129,8 +160,15 @@ function buildCard(p, section){
   const actions=el('div','menu-actions');
   actions.append(action);
   const buy=el('div','menu-v2-buy');
-  buy.append(actions);
-  card.append(info,buy);
+  const priceRow=el('div','price-stack');
+  if(onSale&&wasPrice){
+    const was=el('s','offer-was','$'+wasPrice);
+    priceRow.append(was);
+  }
+  priceRow.append(el('strong','offer-price',p.priceDisplay||('$'+effectivePrice)));
+  buy.append(priceRow,actions);
+  top.append(icon,info);
+  card.append(top,buy);
   return card;
 }
 
@@ -165,7 +203,15 @@ sections.forEach(function(sec){
     panel.append(note);
   }
   const grid=el('div','menu-calm-grid');
-  products.filter(p=>p.section===sec.id && !p.promoOnly).forEach(p=>grid.append(buildCard(p,sec.id)));
+  if(sec.id==='Bundles'&&window.EVIE_SALE&&window.EVIE_SALE.active()){
+    panel.append(el('p','bundle-sale-line',window.EVIE_SALE.LABEL));
+  }
+  const rank={hero:0,mid:1,light:2};
+  products.filter(p=>p.section===sec.id && !p.promoOnly).slice().sort(function(a,b){
+    const ar=Object.prototype.hasOwnProperty.call(rank,a.tier)?rank[a.tier]:1;
+    const br=Object.prototype.hasOwnProperty.call(rank,b.tier)?rank[b.tier]:1;
+    return ar-br;
+  }).forEach(p=>grid.append(buildCard(p,sec.id)));
   panel.append(grid);
   root.append(panel);
 });

@@ -48,6 +48,7 @@
 }
 .live-frame video,
 .live-frame iframe,
+.live-frame .live-poster,
 .live-fallback{
   position:absolute;
   inset:0;

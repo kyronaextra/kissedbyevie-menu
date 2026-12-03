@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@500;600;700&display=swap");
+/* Readable type. Inter for text when a page already loads it. Georgia and Arial cover the menu so a late font file cannot move the layout. */
 
-/* Readable type. Inter for text, prices, and buttons. Instrument Serif only on large headings. */
+
 html{font-size:17px}
 body{
   font-family:Inter,"DM Sans",Arial,sans-serif !important;
@@ -68,7 +68,11 @@ h1,h2,.kofi-lead,.section-title,.boutique-top h2,.menu-home-main .boutique-top h
 .route-nav nav .route-cart,.social-links a,.offer-btn,.primary-btn,.kofi-copy{font-size:16px !important}
 #boutique .menu-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 #boutique .product-card .menu-v2-buy .offer-btn.btn,
-#boutique .menu-pay-link{flex:1 1 9rem;overflow:visible !important;white-space:normal !important}
+#boutique .menu-pay-link{flex:1 1 9rem;overflow:hidden !important;white-space:normal !important}
+#ageGate,#ageGate *{font-family:Georgia,"Times New Roman",serif !important}
+#ageGateTitle{font-size:clamp(36px,8vw,56px) !important;line-height:1.05 !important;min-height:2.1em !important;margin:12px 0 !important}
+.age-gate-panel{box-sizing:border-box !important;width:min(520px,100%) !important;min-height:340px !important}
+#boutique .offer-btn::before,#boutique .add-product::before,.offer-btn::before,.add-product::before,.primary-btn::before{content:none !important;display:none !important}
 #boutique .menu-v2-buy .btn .menu-v2-add-label{
   font-family:Inter,"DM Sans",Arial,sans-serif !important;
   font-size:15px !important;

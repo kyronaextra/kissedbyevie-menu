@@ -34,7 +34,18 @@ const groupings: string[][] = [
   ["Make a Deal $50", "Make a Deal $100", "Make a Deal $150", "Make a Deal $200"],
 ];
 
-// Keep these amounts aligned with checkout-catalog.js. Client prices are ignored.
+// Keep these amounts aligned with checkout-catalog.js and sale-config.js.
+// Client prices are ignored. SALE_ENDS must match /sale-config.js.
+// Midnight America/Los_Angeles on 2 Dec 2026 (PST). Must match sale-config.js.
+const SALE_ENDS = "2026-12-03T08:00:00.000Z";
+const BUNDLE_SALE_CENTS: Record<string, number> = {bundle10: 500, bundle20: 1500, bundle50: 4500};
+function chargeCents(id: string, listCents: number) {
+  const sale = BUNDLE_SALE_CENTS[id];
+  if (sale == null) return listCents;
+  const ends = Date.parse(SALE_ENDS);
+  if (Number.isFinite(ends) && Date.now() < ends) return sale;
+  return listCents;
+}
 const CHECKOUT_ITEMS: {id: string; name: string; cents: number}[] = [
   {id: "bundle10", name: "10 pics/vids", cents: 1000},
   {id: "bundle20", name: "20 pics/vids", cents: 2000},
@@ -44,13 +55,14 @@ const CHECKOUT_ITEMS: {id: string; name: string; cents: number}[] = [
   {id: "bg", name: "B/G Dropbox", cents: 3500},
   {id: "picks", name: "EVIE\u2019s Picks", cents: 3500},
   {id: "dickrate", name: "Video Dick Rate", cents: 3500},
-  {id: "custom1", name: "Custom 1-min Video", cents: 8500},
+  {id: "custom1", name: "Custom 1-min Video", cents: 7500},
   {id: "vip1", name: "VIP 1 Month", cents: 15000},
   {id: "vip3", name: "VIP 3 Months", cents: 30000},
 ];
 const CHECKOUT_EXTRAS: {name: string; cents: number; single?: boolean}[] = [
   {name: "1 Month GFE", cents: 7000, single: true},
-  {name: "FaceTimes", cents: 5500},
+  {name: "FaceTimes", cents: 8500},
+  {name: "Live Snap sessions", cents: 4000},
   {name: "Sexting \u00b7 10 Minutes", cents: 5500},
   {name: "GFE", cents: 7000, single: true},
   {name: "Custom Photo Set \u00b7 5 Photos", cents: 4500},
@@ -62,7 +74,7 @@ const CHECKOUT_EXTRAS: {name: string; cents: number; single?: boolean}[] = [
   {name: "Voice Note", cents: 1000},
   {name: "Sexting \u00b7 15 Minutes", cents: 4000},
   {name: "Sexting \u00b7 30 Minutes", cents: 7500},
-  {name: "Live Snap Show \u00b7 2 Minutes", cents: 3500},
+  {name: "Live Snap Show \u00b7 2 Minutes", cents: 4000},
   {name: "Live Snap Show \u00b7 4 Minutes", cents: 6000},
 ];
 const PROOF_BUCKET = "evie-payment-proofs";
@@ -316,8 +328,9 @@ async function handleCheckout(bodyText: string, file: Blob | null, origin: strin
       const known = CHECKOUT_ITEMS.find((row) => row.id === item.id);
       if (!known || seen.has(known.id)) return response({ok: false, error: "Invalid product selection"}, 400, origin);
       seen.add(known.id);
-      priced.push({id: known.id, name: known.name, qty: item.qty, unit_cents: known.cents});
-      total += known.cents * item.qty;
+      const unit = chargeCents(known.id, known.cents);
+      priced.push({id: known.id, name: known.name, qty: item.qty, unit_cents: unit});
+      total += unit * item.qty;
       continue;
     }
     if (typeof item.name !== "string") return response({ok: false, error: "Invalid product selection"}, 400, origin);

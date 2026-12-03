@@ -1,0 +1,269 @@
+/* Quiet luxury pass. One accent, thin borders, no candy clutter.
+   Spacing: 8 / 16 / 24 / 32. Type: 14, 16, 20, 32. */
+:root{
+  --lux-bg:#0c0b0d;
+  --lux-card:#141316;
+  --lux-line:rgba(255,255,255,.14);
+  --lux-text:#f4f1f3;
+  --lux-muted:#b7b0b6;
+  --lux-pink:#e45b93;
+  --lux-space:16px;
+}
+html,body{background:#0c0b0d !important;background-image:none !important;color:var(--lux-text)}
+body{font-family:Georgia,"Times New Roman",serif !important}
+.kbe-backdrop,.y3k-decor,.menu-num,.home-hero-sparkle,.hero-mark,.tiny-stars,.cloud,
+.stage-art,.vault-butterfly,.menu-v2-badge{display:none !important}
+.route-nav{
+  background:#0c0b0d !important;
+  background-image:none !important;
+  border-bottom:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.route-cart{
+  background:transparent !important;
+  background-image:none !important;
+  color:var(--lux-text) !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  min-height:40px !important;
+}
+.route-menu a[aria-current="page"]{
+  background:transparent !important;
+  color:var(--lux-pink) !important;
+  box-shadow:none !important;
+}
+
+.home-page{max-width:720px;padding:16px 16px 48px}
+.home-hero{margin-bottom:32px}
+.hero-cards{display:grid;gap:24px;margin:0 0 32px}
+.of-card-wrap{margin:32px auto}
+.home-feed{margin-top:32px}
+.home-hero-copy{margin:8px 0 16px}
+.home-hero-avatar{width:48px;height:48px}
+.home-hero-copy h1{font-size:32px !important;line-height:1.15 !important;font-style:normal;color:#fff;text-shadow:none !important;margin:0 0 8px}
+.home-hero-copy p{font-size:16px;line-height:1.4;color:var(--lux-muted);margin:0}
+.bundle-sale-line{margin:8px 0 0 !important;font-size:14px !important;color:var(--lux-pink) !important;white-space:nowrap}
+.live-stage{margin:0 0 24px}
+.live-stage-head p,.live-stage-mark{display:none}
+.live-stage-head h2{font-size:20px;font-style:normal;color:#fff;text-shadow:none}
+.live-frame{
+  max-height:180px;border-radius:8px !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+}
+.hero-cards{display:grid;gap:24px;margin:0 0 32px}
+.hero-offer,.hero-offer--vip,.hero-offer--deluxe,.hero-offer--sweet{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  padding:16px !important;
+  gap:8px;
+}
+.hero-offer::after{display:none !important}
+.hero-offer .eyebrow,.hero-offer .badge,.hero-offer .blurb,.hero-offer .menu-v2-rule{display:none !important}
+.hero-offer h2{font-size:20px !important;font-style:normal;color:#fff}
+.hero-offer .price{font-size:16px}
+.today-only-banner{
+  position:static !important;
+  display:block;
+  margin:0 0 8px !important;
+  padding:8px !important;
+  border-radius:8px;
+  background:#1c1a1e !important;
+  color:var(--lux-text) !important;
+  font:14px/1.35 Georgia,serif !important;
+  box-shadow:none !important;
+}
+.hero-cta,.home-hero-actions .kbe-next{
+  min-height:44px;width:100%;
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  color:#1a0a12 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+  font-size:16px !important;
+}
+.home-hero-actions{display:grid;gap:8px;margin:0 0 24px}
+.home-hero-actions .home-ghost{
+  min-height:44px;border:1px solid var(--lux-line);border-radius:8px;
+  justify-content:center;color:var(--lux-text);background:transparent
+}
+.home-social{gap:16px;margin:0}
+.of-card,.of-card-wrap{border-radius:8px}
+.of-card{box-shadow:none !important;border:1px solid var(--lux-line) !important;background:#141316 !important}
+
+.y3k-hero{display:none !important}
+.boutique-top{margin:8px 0 16px;text-align:left}
+.boutique-top .eyebrow,.menu-welcome{display:none !important}
+#boutique .boutique-top h2,.boutique-top h2{
+  font:32px/1.15 Georgia,serif !important;
+  font-style:normal !important;
+  text-shadow:none !important;
+  filter:none !important;
+  margin:0 0 8px !important;
+}
+#boutique .boutique-top>p{font-size:16px !important;color:var(--lux-muted) !important;margin:0 !important}
+#boutique,#boutique.boutique-section{background:transparent !important;background-image:none !important;padding:16px !important}
+#boutique .menu-v2-card,#boutique .product-card{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  padding:16px !important;
+}
+#boutique .menu-v2-card::before,#boutique .product-card::before{display:none !important}
+#boutique .card-label,#boutique .menu-v2-card h3{font:20px/1.3 Georgia,serif !important;color:#fff !important}
+#boutique .menu-v2-desc{font-size:16px !important;color:var(--lux-muted) !important}
+#boutique .offer-price{color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:20px !important;text-shadow:none !important}
+#boutique .offer-was{color:var(--lux-muted);font-size:14px}
+#boutique .add-product,#boutique .menu-actions .offer-btn{
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+  color:#1a0a12 !important;
+  min-height:44px !important;
+  font-size:16px !important;
+}
+#boutique .menu-jump-chip{
+  background:transparent !important;
+  border:1px solid var(--lux-line) !important;
+  color:var(--lux-text) !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+}
+.menu-card-icon{display:none !important}
+.menu-v2-features,.menu-v2-fine{display:none !important}
+.menu-order-panel{display:none !important}
+.payments{background:transparent !important}
+.pay-chip{background:transparent;border:1px solid var(--lux-line);border-radius:8px;box-shadow:none}
+
+.checkout-page{background:#0c0b0d !important}
+.checkout-page .wizard-shell,.checkout-page .payment-detail,.checkout-page .item-card{
+  background:#141316 !important;
+  background-image:none !important;
+  border:1px solid var(--lux-line) !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+}
+.checkout-page .next,.checkout-page .pay-copy{
+  background:var(--lux-pink) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  color:#1a0a12 !important;
+  border-radius:8px !important;
+}
+.checkout-page h1,.checkout-page h2{font-family:Georgia,serif;text-shadow:none}
+@media(max-width:430px){
+  .home-hero{margin-bottom:32px}
+  .live-stage{margin-bottom:28px}
+  .hero-cards{grid-template-columns:1fr;gap:24px;margin:0 0 32px}
+  .hero-offer--deluxe{grid-column:auto}
+  .home-hero-actions{margin-bottom:32px}
+  .of-card-wrap{margin:32px auto}
+  .home-feed{margin-top:40px}
+  .live-frame{max-height:160px}
+  #boutique .menu-calm-grid{grid-template-columns:1fr !important}
+}
+
+/* Card weight. One pink accent. Same 8 / 16 / 24 / 32 spacing. */
+.card-teaser{position:relative;overflow:hidden;border-radius:8px;background:#1a181c}
+.card-teaser-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.card-teaser::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(12,11,13,.42),transparent 58%);
+  pointer-events:none;
+}
+.tier-badge{
+  position:absolute;top:10px;left:10px;z-index:1;
+  padding:4px 8px;border-radius:999px;
+  background:rgba(12,11,13,.78);
+  border:1px solid rgba(228,91,147,.7);
+  color:#fff;
+  font:600 12px/1.2 Georgia,serif;
+  letter-spacing:.03em;
+}
+.hero-offer--vip.tier-hero,
+.hero-offer--deluxe.tier-hero{
+  border:1px solid transparent !important;
+  background:
+    linear-gradient(#18161a,#18161a) padding-box,
+    linear-gradient(155deg,rgba(228,91,147,.9),rgba(228,91,147,.22) 46%,rgba(255,255,255,.22)) border-box !important;
+  box-shadow:0 12px 28px rgba(228,91,147,.16) !important;
+  padding:12px !important;
+}
+.hero-offer--vip .card-teaser,
+.hero-offer--deluxe .card-teaser{width:100%;aspect-ratio:4/5;max-height:none;margin:0 0 16px}
+.hero-offer--vip h2,
+.hero-offer--deluxe h2{font-size:28px !important;line-height:1.15 !important}
+.hero-offer--vip .price,
+.hero-offer--deluxe .price{font-size:28px !important;line-height:1.1}
+.hero-offer--sweet.tier-mid{padding:12px !important}
+.hero-offer--sweet .card-teaser{width:min(100%,220px);aspect-ratio:4/5;max-height:none;margin:0 0 12px}
+.hero-offer--sweet h2{font-size:18px !important}
+.hero-offer--sweet .price{font-size:18px !important}
+
+#boutique .menu-calm-grid{gap:24px !important}
+#boutique .menu-section{margin:0 0 32px}
+#boutique .tier-hero{
+  border:1px solid transparent !important;
+  background:
+    linear-gradient(#18161a,#18161a) padding-box,
+    linear-gradient(155deg,rgba(228,91,147,.9),rgba(228,91,147,.22) 46%,rgba(255,255,255,.22)) border-box !important;
+  box-shadow:0 12px 28px rgba(228,91,147,.16) !important;
+  padding:12px !important;
+}
+#boutique .tier-hero .card-teaser{width:100%;aspect-ratio:4/5;max-height:none;margin:0 0 16px}
+#boutique .tier-hero .card-label,
+#boutique .tier-hero h3{font-size:28px !important;line-height:1.15 !important}
+#boutique .tier-hero .offer-price{font-size:28px !important}
+#boutique .tier-hero .menu-v2-desc{font-size:16px !important}
+#boutique .tier-mid .card-teaser{width:min(100%,220px);aspect-ratio:4/5;max-height:none;margin:0 0 12px}
+#boutique .tier-mid .card-label{font-size:20px !important}
+#boutique .tier-mid .offer-price{font-size:20px !important}
+#boutique .tier-light{
+  display:grid !important;
+  grid-template-columns:64px minmax(0,1fr);
+  grid-template-areas:"photo copy" "photo buy";
+  column-gap:12px;
+  row-gap:8px;
+  align-items:center;
+  padding:12px !important;
+}
+#boutique .tier-light .card-teaser{
+  grid-area:photo;
+  width:64px;
+  aspect-ratio:4/5;
+  max-height:none;
+  margin:0;
+}
+#boutique .tier-light .menu-card-top{grid-area:copy;min-width:0}
+#boutique .tier-light .menu-v2-desc,
+#boutique .tier-light .menu-v2-unit,
+#boutique .tier-light .menu-v2-rule{display:none !important}
+#boutique .tier-light .card-label{font-size:16px !important;margin:0 !important}
+#boutique .tier-light .menu-v2-buy{
+  grid-area:buy;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:0;
+  border-top:0;
+}
+#boutique .tier-light .offer-price{font-size:16px !important}
+#boutique .tier-light .menu-actions{width:auto;flex:0 0 auto}
+#boutique .product-card.tier-light .menu-v2-buy .offer-btn.btn{
+  width:auto !important;
+  flex:0 0 auto;
+  min-height:44px !important;
+  padding:0 12px !important;
+  font-size:14px !important;
+}

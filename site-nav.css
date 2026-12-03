@@ -68,8 +68,8 @@ body:has(.route-nav) #tip{scroll-margin-top:calc(var(--route-nav-height) + env(s
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:36px;
-  padding:0 11px;
+  min-height:44px;
+  padding:0 12px;
   border:0;
   border-radius:999px;
   background:transparent;
@@ -92,9 +92,9 @@ body:has(.route-nav) #tip{scroll-margin-top:calc(var(--route-nav-height) + env(s
   align-items:center;
   justify-content:center;
   gap:6px;
-  min-height:36px;
+  min-height:44px;
   min-width:44px;
-  padding:0 11px;
+  padding:0 12px;
   border:1px solid rgba(255,255,255,.7);
   border-radius:999px;
   background:linear-gradient(110deg,#ff2e9a,#ff6bc9 52%,#ff2e9a);
@@ -131,7 +131,7 @@ body:has(.route-nav) #tip{scroll-margin-top:calc(var(--route-nav-height) + env(s
   display:none;
   align-items:center;
   justify-content:center;
-  width:40px;height:40px;
+  width:44px;height:44px;
   margin:0;
   padding:0;
   border:0;
@@ -165,7 +165,6 @@ body.route-menu-open .route-toggle-bars:after{top:0;transform:rotate(-45deg)}
 @media(max-width:859px){
   .route-toggle{display:inline-flex}
   .route-cart{margin-left:auto}
-  .route-cart-text{display:none}
   .route-menu{
     display:none;
     position:fixed;
@@ -212,7 +211,7 @@ body.route-menu-open .route-toggle-bars:after{top:0;transform:rotate(-45deg)}
   font:500 12px/1.5 Outfit,"DM Sans",sans-serif;
 }
 .route-footer nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.route-footer a{color:#ffd9f5;text-decoration:none}
+.route-footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px;color:#ffd9f5;text-decoration:none;font-size:15px}
 .route-footer a:hover{color:#fff}
 .route-footer .social-mark, footer .social-mark{
   width:16px;height:16px;margin-right:6px;vertical-align:-3px;
@@ -239,7 +238,9 @@ body.route-menu-open .route-toggle-bars:after{top:0;transform:rotate(-45deg)}
 }
 #ageGate[hidden]{display:none!important}
 .age-gate-panel{
+  box-sizing:border-box;
   width:min(520px,100%);
+  min-height:340px;
   padding:clamp(22px,5vw,40px);
   border:1px solid rgba(255,46,154,.7);
   border-radius:18px;
@@ -248,7 +249,7 @@ body.route-menu-open .route-toggle-bars:after{top:0;transform:rotate(-45deg)}
   text-align:center;
 }
 .age-gate-kicker{color:#f5a9d8;font-size:11px;font-weight:800;letter-spacing:.16em}
-.age-gate-panel h1{margin:12px 0;font:normal clamp(36px,8vw,56px)/1.05 "Italiana",Georgia,serif}
+.age-gate-panel h1{margin:12px 0;min-height:2.1em;font:normal clamp(36px,8vw,56px)/1.05 Georgia,"Times New Roman",serif}
 .age-gate-panel h1 em{color:#ff6bc9;font-weight:normal}
 .age-gate-panel p{color:#eadde7;line-height:1.6}
 .age-gate-actions{display:grid;gap:10px;margin-top:18px}

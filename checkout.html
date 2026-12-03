@@ -12,11 +12,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site-nav.css?v=20261121-clean-1">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="/site-nav.css?v=20261129-y3k-1">
+  <link rel="stylesheet" href="/y3k.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/brand.css?v=20261121-clean-2">
-  <link rel="stylesheet" href="/checkout.css?v=20261121-round4-1">
-  <link rel="stylesheet" href="/readable.css?v=20261121-type-1">
+  <link rel="stylesheet" href="/checkout.css?v=20261203-refresh-1">
+  <link rel="stylesheet" href="/readable.css?v=20261129-y3k-1">
+  <link rel="stylesheet" href="/clean.css?v=20261203-lux-1">
 </head>
 <body class="kbe-brand candy-counter checkout-page">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -108,9 +110,14 @@
           <section class="wizard-step" data-step="pay" id="payCard" aria-labelledby="payTitle" hidden>
             <div class="screen-title-block">
               <span class="microcopy">02 / Pick your poison</span>
-              <h2 id="payTitle">How do you wanna pay? <span>♡</span></h2>
-              <p>Pick your favorite way to pay.</p>
+              <h2 id="payTitle">How to pay</h2>
+              <p>Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.</p>
             </div>
+            <ol class="pay-steps">
+              <li>Pick one method.</li>
+              <li>Copy the handle or the amount, then send the total.</li>
+              <li>Come back and add your payment screenshot.</li>
+            </ol>
             <div class="payment-rows" id="paymentGrid" role="radiogroup" aria-label="Payment method">
               <button type="button" class="payment-row active" data-method="venmo" data-select="venmo" aria-pressed="true"><span class="pay-row-name">Venmo</span><span class="pay-row-friction">screenshot</span></button>
               <button type="button" class="payment-row" data-method="cashapp" data-select="cashapp" aria-pressed="false"><span class="pay-row-name">Cash App</span><span class="pay-row-friction">screenshot</span></button>
@@ -121,7 +128,7 @@
             <div class="payment-detail pay-panel is-on" data-method="venmo">
               <div class="pay-title"><span>Pay with Venmo</span><span class="pay-due live-total">$0.00</span></div>
               <p>Send <span class="live-total">$0.00</span> to my verified Venmo.</p>
-              <div class="recipient-placeholder handle-row"><code data-handle="venmoHandle"></code><button type="button" class="icon-copy" data-copy-handle="venmoHandle">Copy</button></div>
+              <div class="recipient-placeholder handle-row"><code data-handle="venmoHandle"></code><button type="button" class="icon-copy pay-copy" data-copy-handle="venmoHandle">Copy Venmo</button></div>
               <div class="memo">Write <strong class="memo-text">Food</strong> in the memo <button type="button" class="btn-text" data-copy-memo>Copy memo</button></div>
               <button type="button" class="btn-outline" id="openVenmo">Open Venmo</button>
               <p class="hint">Opens Venmo in a new tab so you can come back here. On your phone it may hand off to the app with the amount and memo when the app can accept them. Double-check before you send.</p>
@@ -130,7 +137,7 @@
               <img class="pay-wordmark" src="/assets/brand/cashapp.webp" width="320" height="154" alt="Cash App">
               <div class="pay-title"><span>Pay with Cash App</span><span class="pay-due live-total">$0.00</span></div>
               <p>Send <span class="live-total">$0.00</span> to my Cash App.</p>
-              <div class="recipient-placeholder handle-row"><code data-handle="cashAppHandle"></code><button type="button" class="icon-copy" data-copy-handle="cashAppHandle">Copy</button></div>
+              <div class="recipient-placeholder handle-row"><code data-handle="cashAppHandle"></code><button type="button" class="icon-copy pay-copy" data-copy-handle="cashAppHandle">Copy Cash App</button></div>
               <div class="memo">Write <strong class="memo-text">Food</strong> in the memo <button type="button" class="btn-text" data-copy-memo>Copy memo</button></div>
               <button type="button" class="btn-outline" id="openCash">Open Cash App</button>
               <p class="hint">Opens Cash App in a new tab so you can come back here, with the amount when the app can accept it. Add the memo yourself.</p>
@@ -139,10 +146,10 @@
               <img class="pay-wordmark" src="/assets/brand/paypal.webp" width="320" height="143" alt="PayPal">
               <div class="pay-title"><span>Pay with PayPal</span><span class="pay-due" id="paypalAmount">$0.00</span></div>
               <p class="paypal-rule">Send as <strong>Friends and Family</strong>. Never Goods &amp; Services.</p>
-              <button type="button" class="icon-copy" id="copyPaypalAmount">Copy amount</button>
+              <button type="button" class="icon-copy pay-copy" id="copyPaypalAmount">Copy amount</button>
               <div class="memo">Write <strong class="memo-text">Food</strong> in the memo <button type="button" class="btn-text" data-copy-memo>Copy memo</button></div>
               <a class="btn-outline" id="openPaypal" href="#" target="_blank" rel="noopener noreferrer">Open PayPal</a>
-              <p class="hint">Opens Evie’s PayPal page in a new tab so you can come back here. It does not fill in the amount or the memo, so type the total and paste the memo there.</p>
+              <p class="hint">This opens the PayPal link already saved on the site. On a phone that link goes to the App Store, and on a computer it goes to PayPal’s app page. It does not open a payment with the amount filled in. Use Venmo, Cash App, or Amazon, or message Evie for a real PayPal pay link.</p>
             </div>
             <div class="payment-detail pay-panel" data-method="amazon_egift" hidden>
               <img class="pay-wordmark" src="/assets/brand/amazon.webp" width="320" height="144" alt="Amazon">
@@ -150,7 +157,7 @@
               <p id="amazonFeeLine" hidden>Amazon gift card fee +$10 on totals under $35. This fee is only for Amazon.</p>
               <div class="recipient-placeholder handle-row">
                 <div><span class="field-label">Recipient email</span><code id="amazonEmail" data-handle="amazonEmail"></code></div>
-                <button type="button" class="icon-copy" id="copyAmazonEmail">Copy</button>
+                <button type="button" class="icon-copy pay-copy" id="copyAmazonEmail">Copy email</button>
               </div>
               <button type="button" class="icon-copy" id="copyAmazonAmount">Copy amount</button>
               <a class="btn-outline" id="openAmazon" href="#" target="_blank" rel="noopener noreferrer">Open Amazon</a>
@@ -304,10 +311,11 @@
 <noscript><p style="padding:24px;color:#fff;background:#0b0510">Checkout needs JavaScript so the total and payment links can update.</p></noscript>
 <script src="/age-gate.js?v=20261121-round3-1"></script>
 <script type="module" src="/supabase/functions/evie-order-request/memos.js?v=20261120-memo-1"></script>
-<script src="/checkout-catalog.js?v=20261121-candy-4"></script>
+<script src="/sale-config.js?v=20261203-sale-1"></script>
+<script src="/checkout-catalog.js?v=20261203-sale-1"></script>
 <script src="/member-config.js"></script>
 <script src="/order-config.js"></script>
-<script src="/checkout.js?v=20261121-round4-1"></script>
+<script src="/checkout.js?v=20261129-y3k-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 </body>
 </html>

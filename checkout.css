@@ -996,6 +996,22 @@ scroll-behavior:auto!important}
 .agreement-sheet .next{width:100%;margin-top:8px}
 
 #summaryAside{display:none}
+.pay-steps{margin:0 0 14px;padding:0 0 0 18px;color:#f6e7f2;font-size:15px;line-height:1.45}
+.pay-steps li{margin:0 0 4px}
+.pay-copy{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:#ff2e9a;color:#fff;font:700 14px/1 inherit;cursor:pointer}
+.old-price,s.old-price{color:#c9b5c4;font-weight:500;margin-right:6px}
+@media(max-width:430px){
+  .payment-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .payment-row{min-height:44px}
+  .pay-steps{font-size:14px;margin-bottom:10px}
+}
+.checkout-page .step-hint,
+.checkout-page .top-note,
+.checkout-page .top-label,
+.checkout-page .total span{font-size:13px;letter-spacing:.04em}
+.checkout-page .stepper button,
+.checkout-page .trash,
+.checkout-page .see-more{min-height:44px}
 
 @media(max-width:700px){
   .experience .eyebrow{margin:6px 0 4px}
