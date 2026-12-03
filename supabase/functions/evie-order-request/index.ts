@@ -36,8 +36,8 @@ const groupings: string[][] = [
 
 // Keep these amounts aligned with checkout-catalog.js and sale-config.js.
 // Client prices are ignored. SALE_ENDS must match /sale-config.js.
-// PLACEHOLDER: set on deploy day to midnight America/Los_Angeles.
-const SALE_ENDS = "2099-01-01T08:00:00.000Z";
+// Midnight America/Los_Angeles on 2 Dec 2026 (PST). Must match sale-config.js.
+const SALE_ENDS = "2026-12-03T08:00:00.000Z";
 const BUNDLE_SALE_CENTS: Record<string, number> = {bundle10: 500, bundle20: 1500, bundle50: 4500};
 function chargeCents(id: string, listCents: number) {
   const sale = BUNDLE_SALE_CENTS[id];
