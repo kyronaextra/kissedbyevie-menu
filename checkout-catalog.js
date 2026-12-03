@@ -3,6 +3,12 @@
 // The Edge Function repeats these amounts and ignores prices sent by the browser.
 (function (root) {
   'use strict';
+  function bundleItem(id, name) {
+    var quote = root.EVIE_SALE && root.EVIE_SALE.quote(name);
+    var list = quote ? quote.list : { '10 pics/vids': 10, '20 pics/vids': 20, '50 pics/vids': 50 }[name];
+    var price = quote ? quote.price : list;
+    return {id: id, name: name, price: price, listPrice: list, storefrontName: name, storefrontPrice: list};
+  }
   root.EVIE_CHECKOUT_CATALOG = {
     memo: 'for barfie\u2019s vet bill, cat food or care',
     venmoHandle: '@Barfiesfunds',
@@ -28,9 +34,9 @@
     maxQty: 20,
     maxTip: 500,
     items: [
-      {id: 'bundle10', name: '10 pics/vids', price: 10, storefrontName: '10 pics/vids', storefrontPrice: 10},
-      {id: 'bundle20', name: '20 pics/vids', price: 20, storefrontName: '20 pics/vids', storefrontPrice: 20},
-      {id: 'bundle50', name: '50 pics/vids', price: 50, storefrontName: '50 pics/vids', storefrontPrice: 50},
+      bundleItem('bundle10', '10 pics/vids'),
+      bundleItem('bundle20', '20 pics/vids'),
+      bundleItem('bundle50', '50 pics/vids'),
       {id: 'deluxe', name: 'Deluxe Dropbox (900+ vault)', price: 75, storefrontName: 'Deluxe Dropbox (900+ vault)', storefrontPrice: 75, exclusive: 'vault'},
       {id: 'deluxe55', name: 'Deluxe Dropbox Today Promo', price: 55, storefrontName: 'Deluxe Dropbox Today Promo', storefrontPrice: 55, exclusive: 'vault'},
       {id: 'bg', name: 'B/G Dropbox', price: 35, storefrontName: 'B/G Dropbox', storefrontPrice: 35},

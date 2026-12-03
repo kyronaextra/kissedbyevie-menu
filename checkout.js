@@ -366,7 +366,7 @@
     const capped = state.qty[item.id] >= catalog.maxQty || (singleSku(item) && state.qty[item.id] >= 1);
     return '<div class="item-row' + (state.qty[item.id] ? ' is-on' : '') + '">' +
       '<div><div class="item-name">' + escapeHtml(item.name) + '</div>' +
-      '<span class="item-price">' + money(item.price) + '</span>' +
+      '<span class="item-price">' + (item.listPrice > item.price ? '<s>' + money(item.listPrice) + '</s> ' : '') + money(item.price) + '</span>' +
       (note ? '<span class="item-note">' + escapeHtml(note) + '</span>' : '') +
       '</div><div class="stepper">' +
       '<button type="button" data-dec="' + item.id + '"' + (state.qty[item.id] === 0 ? ' disabled' : '') + ' aria-label="Remove one ' + escapeHtml(item.name) + '">−</button>' +
@@ -1015,8 +1015,9 @@
     return '/assets/charms/' + file;
   }
   function haulCard(line) {
-    const listed = line.id && itemById(line.id) ? referencePrice(itemById(line.id)) : line.price;
-    const old = listed > line.price ? '<span class="old-price">' + money(listed * (line.qty || 1)) + '</span>' : '';
+    const skuItem = line.id ? itemById(line.id) : null;
+    const listed = skuItem && skuItem.listPrice != null ? Number(skuItem.listPrice) : (skuItem ? referencePrice(skuItem) : line.price);
+    const old = listed > line.price ? '<s class="old-price">' + money(listed * (line.qty || 1)) + '</s> ' : '';
     const sku = line.id ? itemById(line.id) : null;
     const capped = (sku && singleSku(sku) && line.qty >= 1) || line.qty >= catalog.maxQty;
     const inc = (line.id ? 'data-inc="' + escapeHtml(line.id) + '"' : 'data-inc-extra="' + line.extraIndex + '"') + (capped ? ' disabled' : '');

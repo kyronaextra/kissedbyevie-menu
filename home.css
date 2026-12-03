@@ -272,6 +272,36 @@
   font:700 12px/1.35 var(--font-sans,inherit)
 }
 .home-page .menu-v2-rule{margin:8px 0 0;color:#ffd0ea;font:400 .9rem/1.4 var(--font-sans,inherit)}
+.bundle-sale-line{margin:0 0 8px;color:#e7c3d8;font:600 13px/1.3 var(--font-sans,Georgia,serif)}
+.hero-offer .price s,.offer-was{color:#c9b5c4;font-weight:500;text-decoration:line-through;margin-right:6px}
+@media(max-width:430px){
+  .home-page{padding:8px 12px 40px}
+  .home-hero{margin-bottom:12px}
+  .home-hero-copy{gap:8px;margin-bottom:8px}
+  .home-hero-avatar{width:44px;height:44px}
+  .home-hero-copy h1{font-size:1.45rem;margin-bottom:4px}
+  .home-hero-sparkle{width:20px;height:20px}
+  .home-hero-copy p{font-size:.92rem;line-height:1.35}
+  .bundle-sale-line{margin:4px 0 6px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .live-stage{margin-bottom:8px}
+  .live-stage-head{margin-bottom:6px}
+  .live-stage-head p{display:none}
+  .live-stage-head h2{font-size:1.15rem}
+  .live-frame{max-height:150px}
+  .hero-cards{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .hero-offer{padding:8px 8px 8px;gap:3px;border-radius:16px}
+  .hero-offer--deluxe{grid-column:1 / -1}
+  .hero-offer .blurb,.hero-offer .menu-v2-rule{display:none}
+  .hero-offer .eyebrow{font-size:11px;letter-spacing:.08em}
+  .hero-offer h2{font-size:1rem}
+  .hero-offer .price{font-size:1rem}
+  .hero-offer .today-only-banner{margin:0;padding:4px 6px;font-size:11px;line-height:1.25}
+  .hero-offer .badge{font-size:11px;padding:2px 6px}
+  .hero-cta,.hero-offer .hero-cta{min-height:36px;margin-top:2px;padding:0 8px;font-size:12px}
+  .home-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .home-hero-actions .kbe-next,.home-hero-actions .home-ghost{min-height:40px;width:100%;justify-content:center;padding:0 8px;font-size:13px}
+  .home-social{margin-top:10px;gap:8px 12px}
+}
 
 .home-reviews{margin:36px 0 8px;max-width:720px}
 .home-reviews h2{margin:0 0 8px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;color:#ffe6f3}

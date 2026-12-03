@@ -88,7 +88,8 @@ function iconFile(name){
   return {src:'/assets/icons/'+(map[name]||'spark')+'.svg',pack:false};
 }
 function menuAction(p){
-  const price=Number.isFinite(p.salePrice)?p.salePrice:p.price;
+  const quote=window.EVIE_SALE&&window.EVIE_SALE.quote(p.name);
+  const price=quote?quote.price:(Number.isFinite(p.salePrice)?p.salePrice:p.price);
   const display=p.priceDisplay||('$'+price);
   const request=p.section==='Customs'||(p.name&&/custom/i.test(p.name));
   return {label:(request?'Request · ':'Add · ')+display,variant:'btn-primary'};
@@ -137,8 +138,10 @@ function buildCard(p, section){
   if(p.note)info.append(el('p','menu-v2-fine',p.note));
   if(p.rule)info.append(el('p','menu-v2-rule',p.rule));
 
-  const onSale=Number.isFinite(p.salePrice);
-  const effectivePrice=onSale?p.salePrice:p.price;
+  const quote=window.EVIE_SALE&&window.EVIE_SALE.quote(p.name);
+  const onSale=quote?quote.onSale:Number.isFinite(p.salePrice);
+  const effectivePrice=quote?quote.price:(onSale?p.salePrice:p.price);
+  const wasPrice=quote&&quote.onSale?quote.list:p.wasPrice;
   const cta=menuAction(p);
   const action=el('button','offer-btn add-product btn '+cta.variant);
   action.type='button';
@@ -146,6 +149,7 @@ function buildCard(p, section){
   action.dataset.price=String(effectivePrice);
   action.dataset.cta=cta.label;
   if(p.group)action.dataset.exclusive=p.group;
+  if(wasPrice)action.dataset.listPrice=String(wasPrice);
   action.append(el('span','menu-v2-add-label',cta.label));
   action.setAttribute('aria-label',cta.label+': '+(p.bagName||p.name)+'. Adds to your bag for review.');
 
@@ -163,7 +167,10 @@ function buildCard(p, section){
   actions.append(action);
   const buy=el('div','menu-v2-buy');
   const priceRow=el('div','price-stack');
-  if(onSale&&p.wasPrice)priceRow.append(el('span','offer-was','$'+p.wasPrice));
+  if(onSale&&wasPrice){
+    const was=el('s','offer-was','$'+wasPrice);
+    priceRow.append(was);
+  }
   priceRow.append(el('strong','offer-price',p.priceDisplay||('$'+effectivePrice)));
   buy.append(priceRow,actions);
   top.append(icon,info);
@@ -202,6 +209,9 @@ sections.forEach(function(sec){
     panel.append(note);
   }
   const grid=el('div','menu-calm-grid');
+  if(sec.id==='Bundles'&&window.EVIE_SALE&&window.EVIE_SALE.active()){
+    panel.append(el('p','bundle-sale-line',window.EVIE_SALE.LABEL));
+  }
   products.filter(p=>p.section===sec.id && !p.promoOnly).forEach(p=>grid.append(buildCard(p,sec.id)));
   panel.append(grid);
   root.append(panel);

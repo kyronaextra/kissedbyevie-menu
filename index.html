@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=optional" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/home-bundle.css?v=20261129-y3k-1">
+<link rel="stylesheet" href="/home-bundle.css?v=20261203-refresh-1">
 </head>
 <body class="kbe-brand">
 <div class="kbe-backdrop" aria-hidden="true"><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="tiny-stars"></div></div>
@@ -66,6 +66,7 @@
       <div class="home-hero-text">
         <h1 id="homeHeroHeading">Come shop with me.<img class="home-hero-sparkle" src="/assets/chrome/star_pink_chrome.webp" width="40" height="40" alt=""></h1>
         <p>The vault, VIP, or just a taste. Everything is on the menu, and checkout is a tap away.</p>
+        <p class="bundle-sale-line" id="bundleSaleLine" hidden>Today only, ends at midnight PT</p>
       </div>
     </div>
     <section class="live-stage" id="evieLive" aria-labelledby="evieLiveHeading">
@@ -266,6 +267,20 @@
     <a href="/disclosure.html">Disclosure</a>
   </nav>
 </footer>
+<script src="/sale-config.js?v=20261203-sale-1"></script>
+<script>
+(function(){
+  var sale=window.EVIE_SALE;
+  var line=document.getElementById('bundleSaleLine');
+  var quote=sale&&sale.quote('20 pics/vids');
+  if(line)line.hidden=!(quote&&quote.onSale);
+  if(!quote||!quote.onSale)return;
+  var price=document.querySelector('.hero-offer--sweet .price');
+  var cta=document.querySelector('.hero-offer--sweet .hero-cta');
+  if(price)price.innerHTML='<s>$'+quote.list+'</s> $'+quote.price;
+  if(cta)cta.textContent='Add · $'+quote.price;
+})();
+</script>
 <script src="/age-gate.js?v=20261121-round3-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

@@ -118,7 +118,8 @@
       cart=parsed.filter(function(item){
         return item&&typeof item.name==='string'&&item.name!=='OnlyFans Monthly'&&Number.isFinite(Number(item.price))&&item.qty>0;
       }).map(function(item){
-        return {name:item.name,price:Number(item.price),qty:Math.min(10,Math.round(item.qty)),exclusive:item.exclusive||null};
+        var list=Number(item.listPrice);
+        return {name:item.name,price:Number(item.price),qty:Math.min(10,Math.round(item.qty)),exclusive:item.exclusive||null,listPrice:list>Number(item.price)?list:null};
       });
       // Refresh saved VIP prices to this visit's active offer.
       var vipButtons=Array.from(document.querySelectorAll('.add-product')).filter(function(b){
@@ -127,6 +128,12 @@
       cart.forEach(function(item){
         var b=vipButtons.find(function(button){return button.dataset.name===item.name});
         if(b)item.price=Number(b.dataset.price);
+        var live=Array.from(document.querySelectorAll('.add-product')).find(function(button){return button.dataset.name===item.name});
+        if(live){
+          item.price=Number(live.dataset.price);
+          var list=Number(live.dataset.listPrice);
+          item.listPrice=list>item.price?list:null;
+        }
       });
     }catch(e){cart=[]}
   }
@@ -264,7 +271,7 @@
   bagPill.addEventListener('click',openBag);
   bag.addEventListener('click',function(e){if(e.target===bag)closeBag()});
   bag.addEventListener('close',function(){if(lastBagTrigger&&lastBagTrigger.focus)lastBagTrigger.focus()});
-  function addItem(name,price,exclusive){
+  function addItem(name,price,exclusive,listPrice){
 
     if(singleQty(exclusive,name)&&cart.some(function(item){return item.name===name})){
       var already=name+' is one per order. It’s already in your bag.';
@@ -290,9 +297,13 @@
       document.getElementById('cartFeedback').textContent='Dropbox access is already included in the VIP you selected.';
       openBag();return false;
     }
+    var listed=Number(listPrice);
     var item=cart.find(function(existing){return existing.name===name});
-    if(item){if(!singleQty(exclusive,name))item.qty++}
-    else cart.push({name:name,price:price,qty:1,exclusive:exclusive||null});
+    if(item){
+      if(!singleQty(exclusive,name))item.qty++;
+      if(listed>price)item.listPrice=listed;
+    }
+    else cart.push({name:name,price:price,qty:1,exclusive:exclusive||null,listPrice:listed>price?listed:null});
     renderCart();
     pulseBag();
     var message=name+' added to your bag.';
@@ -338,7 +349,7 @@
   }
   productButtons.forEach(function(button){
     button.addEventListener('click',function(){
-      var added=addItem(button.dataset.name,Number(button.dataset.price),button.dataset.exclusive||null);
+      var added=addItem(button.dataset.name,Number(button.dataset.price),button.dataset.exclusive||null,button.dataset.listPrice||null);
       if(added)flashProductButton(button);
       else {
         clearTimeout(button._feedbackTimer);
@@ -373,7 +384,12 @@
       var row=document.createElement('div');row.className='cart-item';
       var info=document.createElement('div');
       var name=document.createElement('strong');name.textContent=item.name;
-      var price=document.createElement('small');price.textContent=item.exclusive==='quote'?'Price confirmed before payment':money(item.price)+' each';
+      var price=document.createElement('small');
+      if(item.exclusive==='quote')price.textContent='Price confirmed before payment';
+      else if(item.listPrice>item.price){
+        var was=document.createElement('s');was.textContent=money(item.listPrice);
+        price.append(was,document.createTextNode(' '+money(item.price)+' each'));
+      }else price.textContent=money(item.price)+' each';
       info.append(name,price);
       var controls=document.createElement('div');controls.className='cart-controls';
       var minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Remove one '+item.name);minus.addEventListener('click',function(){modifyItem(item.name,-1)});

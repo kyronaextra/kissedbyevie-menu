@@ -2444,11 +2444,11 @@ body{
 .y3k-blob{
   position:absolute;
   border-radius:46% 54% 62% 38% / 42% 36% 64% 58%;
-  opacity:.7;
+  opacity:.42;
   animation:y3k-blob 12s ease-in-out infinite;
 }
-.y3k-blob-a{width:140px;height:110px;left:-36px;top:18px;background:linear-gradient(140deg,#ff6b9d,#7ef0ff)}
-.y3k-blob-b{width:120px;height:96px;right:-28px;bottom:8px;background:linear-gradient(160deg,#d7c4ff,#ff2e9a);animation-delay:-4s}
+.y3k-blob-a{width:120px;height:90px;left:-40px;top:18px;background:linear-gradient(140deg,#ff6b9d,#7ef0ff)}
+.y3k-blob-b{width:100px;height:80px;right:-32px;bottom:8px;background:linear-gradient(160deg,#d7c4ff,#ff2e9a);animation-delay:-4s}
 .y3k-bubble{
   position:absolute;
   border-radius:50%;
@@ -2477,8 +2477,10 @@ body{
   .route-cart{background-color:#ff2e9a !important;background-image:none}
   .y3k-hero,#boutique .menu-v2-card,.hero-offer{background-color:#120814 !important}
   .y3k-blob-b,.y3k-bubble-b,.y3k-bubble-c{display:none}
-  .y3k-hero{border-radius:20px;padding:26px 16px 22px}
-  .y3k-word{font-size:clamp(42px,12vw,68px)}
+  .y3k-hero{border-radius:18px;padding:18px 14px 16px;margin-top:8px}
+  .y3k-word{font-size:clamp(36px,10vw,52px)}
+  .y3k-lead{margin:8px auto 12px;font-size:15px}
+  .y3k-enter{min-height:40px;padding:8px 16px;font-size:13px}
   .y3k-enter:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -2632,10 +2634,25 @@ body{
   letter-spacing:.03em !important;
   text-shadow:none !important;
 }
+#boutique .menu-category-controls{overflow:visible;min-width:0;width:100%}
+#boutique .menu-jump{
+  flex-wrap:wrap !important;
+  overflow:visible !important;
+  width:100%;
+}
 #boutique .menu-jump-chip,
 #boutique .onlyfans-quiet{
   min-height:44px !important;
   font-size:14px !important;
+  flex:0 1 auto;
+}
+.bundle-sale-line{
+  margin:0 0 8px;
+  color:#e7c3d8;
+  font:600 13px/1.3 Georgia,serif;
+}
+@media(max-width:430px){
+  .bundle-sale-line{margin:0 0 6px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .bag-drawer .remove-item{
   display:inline-flex;

@@ -34,7 +34,18 @@ const groupings: string[][] = [
   ["Make a Deal $50", "Make a Deal $100", "Make a Deal $150", "Make a Deal $200"],
 ];
 
-// Keep these amounts aligned with checkout-catalog.js. Client prices are ignored.
+// Keep these amounts aligned with checkout-catalog.js and sale-config.js.
+// Client prices are ignored. SALE_ENDS must match /sale-config.js.
+// PLACEHOLDER: set on deploy day to midnight America/Los_Angeles.
+const SALE_ENDS = "2099-01-01T08:00:00.000Z";
+const BUNDLE_SALE_CENTS: Record<string, number> = {bundle10: 500, bundle20: 1500, bundle50: 4500};
+function chargeCents(id: string, listCents: number) {
+  const sale = BUNDLE_SALE_CENTS[id];
+  if (sale == null) return listCents;
+  const ends = Date.parse(SALE_ENDS);
+  if (Number.isFinite(ends) && Date.now() < ends) return sale;
+  return listCents;
+}
 const CHECKOUT_ITEMS: {id: string; name: string; cents: number}[] = [
   {id: "bundle10", name: "10 pics/vids", cents: 1000},
   {id: "bundle20", name: "20 pics/vids", cents: 2000},
@@ -316,8 +327,9 @@ async function handleCheckout(bodyText: string, file: Blob | null, origin: strin
       const known = CHECKOUT_ITEMS.find((row) => row.id === item.id);
       if (!known || seen.has(known.id)) return response({ok: false, error: "Invalid product selection"}, 400, origin);
       seen.add(known.id);
-      priced.push({id: known.id, name: known.name, qty: item.qty, unit_cents: known.cents});
-      total += known.cents * item.qty;
+      const unit = chargeCents(known.id, known.cents);
+      priced.push({id: known.id, name: known.name, qty: item.qty, unit_cents: unit});
+      total += unit * item.qty;
       continue;
     }
     if (typeof item.name !== "string") return response({ok: false, error: "Invalid product selection"}, 400, origin);

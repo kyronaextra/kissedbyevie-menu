@@ -137,10 +137,25 @@
   letter-spacing:.03em !important;
   text-shadow:none !important;
 }
+#boutique .menu-category-controls{overflow:visible;min-width:0;width:100%}
+#boutique .menu-jump{
+  flex-wrap:wrap !important;
+  overflow:visible !important;
+  width:100%;
+}
 #boutique .menu-jump-chip,
 #boutique .onlyfans-quiet{
   min-height:44px !important;
   font-size:14px !important;
+  flex:0 1 auto;
+}
+.bundle-sale-line{
+  margin:0 0 8px;
+  color:#e7c3d8;
+  font:600 13px/1.3 Georgia,serif;
+}
+@media(max-width:430px){
+  .bundle-sale-line{margin:0 0 6px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .bag-drawer .remove-item{
   display:inline-flex;
