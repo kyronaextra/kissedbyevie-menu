@@ -5,7 +5,7 @@
       "id": "evie",
       "name": "Evie",
       "tone": "Warm, confident, playful",
-      "guidance": "Draft concise friendly responses. Never claim a payment or order is confirmed without verification. Human approval required.",
+      "guidance": "Draft concise friendly responses. Never claim a payment or order is confirmed without verification. Human approval required. USDC checkout is non-custodial on Base. The payee is only 0xdb0857d91307703CCA312FaE7712e3C9dfe79E82. Never invent a wallet. The USDC amount is the checkout total. Deluxe shows $55 on the menu sale and $75 on the checkout vault SKU; do not reconcile those.",
       "quick_replies": [
         {
           "label": "Hello",
@@ -72,7 +72,7 @@
       "name": "Payment question",
       "enabled": true,
       "keyword": "payment",
-      "reply": "I’ll check the payment status and confirm once I’ve verified it.",
+      "reply": "USDC is on checkout, on Base, same total as the page. It only counts on the storefront wallet after the chain confirms it.",
       "action": "draft_only"
     },
     {

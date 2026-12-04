@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/site-nav.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/y3k.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/brand.css?v=20261121-clean-2">
-  <link rel="stylesheet" href="/checkout.css?v=20261203-refresh-1">
+  <link rel="stylesheet" href="/checkout.css?v=20261204-usdc-1">
   <link rel="stylesheet" href="/readable.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/clean.css?v=20261203-lux-1">
 </head>
@@ -111,7 +111,7 @@
             <div class="screen-title-block">
               <span class="microcopy">02 / Pick your poison</span>
               <h2 id="payTitle">How to pay</h2>
-              <p>Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.</p>
+              <p>Venmo, Cash App, PayPal, Amazon e-gift, or USDC on Base. Same total either way.</p>
             </div>
             <ol class="pay-steps">
               <li>Pick one method.</li>
@@ -163,6 +163,61 @@
               <a class="btn-outline" id="openAmazon" href="#" target="_blank" rel="noopener noreferrer">Open Amazon</a>
               <p class="hint">Opens Amazon in a new tab so you can come back here. Choose the amount shown, paste the email in the recipient field, then send the confirmation or order number back.</p>
             </div>
+
+            <article class="usdc-pay" id="usdcPay" data-method="usdc">
+              <button type="button" class="usdc-toggle" data-select="usdc" aria-expanded="false" aria-controls="usdcBody">
+                <span class="usdc-toggle-main">
+                  <svg class="usdc-coin" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2775CA"/><circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M16 8.2v15.6M12.2 12.4c.7-1.4 2.1-2.2 3.9-2.2 2.3 0 3.7 1.1 3.7 2.8 0 1.5-1.1 2.3-3.3 2.7l-1.5.3c-2.7.5-4.2 1.6-4.2 3.6 0 2.1 1.9 3.4 4.4 3.4 2.1 0 3.6-.8 4.3-2.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span class="usdc-title">Pay with crypto · USDC on Base</span>
+                  <span class="usdc-new">New</span>
+                </span>
+              </button>
+              <div class="usdc-body" id="usdcBody" hidden>
+                <ol class="usdc-steps" id="usdcSteps" aria-label="USDC payment steps">
+                  <li class="usdc-dot is-on" data-step="1"><span>1</span> Amount</li>
+                  <li class="usdc-dot" data-step="2"><span>2</span> Pay</li>
+                  <li class="usdc-dot" data-step="3"><span>3</span> Confirm</li>
+                </ol>
+                <div id="usdcFlow">
+                  <div class="usdc-amount-card">
+                    <p class="usdc-product" id="usdcProduct">Your order</p>
+                    <p class="usdc-amount-row"><strong id="usdcAmount">0.00 USDC</strong><button type="button" class="usdc-icon-btn" id="usdcCopyAmount" aria-label="Copy amount"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></p>
+                    <p class="usdc-quiet" id="usdcQuiet">= $0.00 · Base</p>
+                  </div>
+                  <p class="usdc-warn">USDC on Base only. Other coins or networks will be lost.</p>
+                  <div class="usdc-pay-card">
+                    <div class="usdc-qr" id="usdcQr"></div>
+                    <p class="usdc-addr-line"><code id="usdcAddr"></code></p>
+                    <button type="button" class="usdc-copy-pill" id="usdcCopyAddr">Copy address</button>
+                    <button type="button" class="usdc-primary" id="usdcConnect">Connect wallet &amp; pay</button>
+                    <button type="button" class="usdc-ghost" id="usdcManual">I’ll pay manually</button>
+                    <p class="usdc-nowallet" id="usdcNoWallet" hidden>No wallet? Copy the address instead</p>
+                    <p class="usdc-final">Crypto payments are final, no refunds or chargebacks.</p>
+                    <p class="usdc-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Confirmed on-chain, checked automatically</p>
+                    <div class="usdc-status-row">
+                      <p class="usdc-status is-wait" id="usdcStatus" role="status">Waiting for payment…</p>
+                      <a class="usdc-explorer" id="usdcExplorer" href="https://basescan.org" target="_blank" rel="noopener noreferrer" hidden>View on BaseScan</a>
+                    </div>
+                    <label class="usdc-hash-label" for="usdcHash">Already sent it? Paste the transaction hash</label>
+                    <div class="usdc-hash-row">
+                      <input id="usdcHash" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…">
+                      <button type="button" class="usdc-ghost" id="usdcCheck">Check</button>
+                    </div>
+                    <p class="usdc-note" id="usdcNote" hidden></p>
+                    <p class="usdc-still" id="usdcStill" hidden>Still waiting? <a href="https://t.me/eviesquirts" target="_blank" rel="noopener noreferrer">Message Evie on Telegram</a></p>
+                  </div>
+                </div>
+                <div class="usdc-receipt" id="usdcReceipt" hidden>
+                  <p class="usdc-receipt-amount" id="usdcReceiptAmount">Paid ✓</p>
+                  <p class="usdc-receipt-product" id="usdcReceiptProduct"></p>
+                  <p class="usdc-receipt-time" id="usdcReceiptTime"></p>
+                  <p class="usdc-receipt-hash" id="usdcReceiptHash"></p>
+                  <a class="usdc-primary" id="usdcTelegram" href="https://t.me/eviesquirts" target="_blank" rel="noopener noreferrer">Send receipt to Evie on Telegram</a>
+                  <button type="button" class="usdc-ghost" id="usdcReceiptLink">Copy receipt link</button>
+                  <p class="usdc-receipt-cta">Send this link to get ur content 💋</p>
+                </div>
+              </div>
+            </article>
           </section>
 
           <section class="wizard-step" data-step="contact" id="contactCard" aria-labelledby="enterTitle" hidden>
@@ -315,7 +370,11 @@
 <script src="/checkout-catalog.js?v=20261203-sale-1"></script>
 <script src="/member-config.js"></script>
 <script src="/order-config.js"></script>
-<script src="/checkout.js?v=20261129-y3k-1"></script>
+<script src="/checkout.js?v=20261204-usdc-1"></script>
+<script src="/usdc-config.js?v=20261204-usdc-1"></script>
+<script src="/usdc-verify.js?v=20261204-usdc-1"></script>
+<script src="/usdc-qr.js?v=20261204-usdc-1"></script>
+<script src="/usdc-checkout.js?v=20261204-usdc-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 </body>
 </html>
