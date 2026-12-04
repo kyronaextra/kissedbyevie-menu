@@ -14,10 +14,11 @@ const products=[
   {section:'Bundles',name:'20 pics/vids',price:20,tier:'mid',image:'/assets/photos/evie-menu-03.jpg',
    description:'a little more.'},
   {section:'Bundles',name:'50 pics/vids',price:50,tier:'mid',image:'/assets/photos/evie-menu-02.jpg',
+   lock:'/assets/photos/evie-bundle-lock-2.webp',
    description:'Fifty pics and vids — full videos, mostly videos.'},
   {section:'Bundles',name:'B/G Dropbox',price:35,tier:'light',image:'/assets/photos/evie-gallery-06.jpg',
    description:'B/G Dropbox with 17+ files.'},
-  {section:'Bundles',name:'Deluxe Dropbox (900+ vault)',price:75,salePrice:55,wasPrice:75,group:'vault',todayOnly:true,tier:'hero',mark:'Best value',image:'/assets/photos/evie-featured-01.jpg',
+  {section:'Bundles',name:'Deluxe Dropbox (900+ vault)',price:75,salePrice:55,wasPrice:75,group:'vault',todayOnly:true,tier:'hero',mark:'Best value',image:'/assets/photos/evie-lace-1.webp',alt:'Evie in a white lace top on a leopard blanket',lock:'/assets/photos/evie-bundle-lock.webp',
    description:'The whole vault. 900+ pics and videos. One payment, lifetime access. Live pics/videos thrown in if you pay today.',
    note:'One Dropbox per order.',bagName:'Deluxe Dropbox Today Promo'},
   {section:'Bundles',name:'Deluxe Dropbox Today Promo',price:55,group:'vault',promoOnly:true,
@@ -35,7 +36,7 @@ const products=[
    description:'Live Snap sessions from $40.'},
   {section:'FaceTime',name:'Sexting · 10 Minutes',price:55,unit:'text only',tier:'mid',image:'/assets/photos/evie-menu-05.jpg',
    description:'Sexting starting at $55 for 10 mins.'},
-  {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',tier:'hero',mark:'Membership',image:'/assets/photos/evie-gallery-15.webp',
+  {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',tier:'hero',mark:'Membership',image:'/assets/photos/evie-lace-2.webp',alt:'Evie lying down in pink lace',
    description:'One month. Priority messages, casual FaceTimes, and me actually replying. Renews at $60/month.',
    features:['One month of VIP','The 900+ vault','Priority messages and calls','Renews at $60/month'],
    rule:FACE_TIME_RULE},
@@ -97,15 +98,44 @@ function appendTeaser(card, p){
   if(!p.image)return;
   const wrap=el('div','card-teaser');
   const img=el('img','card-teaser-img');
-  img.src=p.image;img.alt='';img.loading='lazy';img.decoding='async';
+  img.src=p.image;img.alt=p.alt||'';img.loading='lazy';img.decoding='async';
   img.width=800;img.height=1000;
   wrap.append(img);
   if(p.tier==='hero'&&p.mark)wrap.append(el('span','tier-badge',p.mark));
   card.append(wrap);
 }
+function appendLock(card, src){
+  const wrap=el('div','card-lock');
+  const img=el('img','card-lock-img');
+  img.src=src;
+  img.alt='Blurred locked preview. Unlock in my bundles.';
+  img.width=960;img.height=540;img.loading='lazy';img.decoding='async';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  svg.classList.add('card-lock-icon');
+  const shackle=document.createElementNS('http://www.w3.org/2000/svg','path');
+  shackle.setAttribute('d','M8 11V8a4 4 0 0 1 8 0v3');
+  shackle.setAttribute('fill','none');
+  shackle.setAttribute('stroke','currentColor');
+  shackle.setAttribute('stroke-width','1.8');
+  const box=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  box.setAttribute('x','5');box.setAttribute('y','11');
+  box.setAttribute('width','14');box.setAttribute('height','9');box.setAttribute('rx','1.5');
+  box.setAttribute('fill','none');box.setAttribute('stroke','currentColor');box.setAttribute('stroke-width','1.8');
+  const hole=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  hole.setAttribute('cx','12');hole.setAttribute('cy','15.5');hole.setAttribute('r','1.2');
+  hole.setAttribute('fill','currentColor');
+  svg.append(shackle,box,hole);
+  const line=el('p','card-lock-line');
+  line.append(svg,document.createTextNode('Unlock in my bundles'));
+  wrap.append(img,line);
+  card.append(wrap);
+}
 function buildCard(p, section){
   const card=el('article','product-card menu-v2-card card-calm tier-'+(p.tier||'mid'));
   appendTeaser(card,p);
+  if(p.lock)appendLock(card,p.lock);
   if(p.todayOnly||p.salePrice===55){
     card.append(el('p','today-only-banner','Today only: $55 (was $75) + live pics/videos if you pay today'));
   }
