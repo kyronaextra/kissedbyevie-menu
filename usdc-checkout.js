@@ -32,13 +32,15 @@
       dot.classList.toggle('is-done', step < n);
     });
   }
-  function setStatus(kind) {
+  function setStatus(kind, detail) {
     var pill = $('usdcStatus');
     if (!pill) return;
     pill.classList.remove('is-wait', 'is-seen', 'is-paid');
     if (kind === 'seen') {
+      var have = detail && detail.confirmations ? detail.confirmations : 0;
+      var need = detail && detail.required ? detail.required : (cfg.requiredConfirmations || 3);
       pill.classList.add('is-seen');
-      pill.textContent = 'Payment seen, confirming on Base…';
+      pill.textContent = 'confirming (' + have + '/' + need + ')';
     } else if (kind === 'paid') {
       pill.classList.add('is-paid');
       pill.textContent = 'Paid ✓';
@@ -82,10 +84,6 @@
     else if (box) box.innerHTML = '';
     var pay = $('usdcConnect');
     if (pay) pay.disabled = units <= 0n;
-    var test = document.querySelector('.usdc-test');
-    if (test) test.hidden = !!cfg.useMainnet;
-    var testLine = $('usdcTestLine');
-    if (testLine) testLine.hidden = !!cfg.useMainnet;
   }
   function sync(detail) {
     if (paid) return;
@@ -191,19 +189,31 @@
     if (reason === 'wrong-token' || reason === 'wrong-recipient' || reason === 'amount-short') {
       return 'That transaction isn’t a USDC payment to this checkout for the full amount.';
     }
+    if (reason === 'wrong-chain') return 'That transaction is not on Base.';
     if (reason === 'not-found') return 'I couldn’t find that transaction on ' + network().name + '.';
     return 'I couldn’t confirm that payment on ' + network().name + '.';
   }
+  async function judgeOnChain(receipt) {
+    var latest = await rpc('eth_blockNumber', []);
+    return verify.verifyPayment({
+      receipt: receipt,
+      expected: expected(),
+      chainId: network().chainId,
+      txBlock: receipt && receipt.blockNumber,
+      latestBlock: latest,
+      requiredConfirmations: cfg.requiredConfirmations
+    });
+  }
   async function checkHash(hash) {
     var receipt = await rpc('eth_getTransactionReceipt', [hash]);
+    showExplorer(hash);
     if (!receipt) {
-      setStatus('seen');
-      showExplorer(hash);
-      note('Payment seen, confirming on Base…');
+      setStatus('seen', { confirmations: 0, required: cfg.requiredConfirmations || 3 });
       return;
     }
-    var judged = verify.verifyReceipt(receipt, expected());
+    var judged = await judgeOnChain(receipt);
     if (judged.ok) markPaid(judged, hash);
+    else if (judged.reason === 'confirming') setStatus('seen', judged);
     else note(explain(judged.reason));
   }
   async function poll() {
@@ -226,7 +236,6 @@
     }]);
     var match = pickLog(logs);
     if (!match.ok) return;
-    setStatus('seen');
     showExplorer(match.txHash);
     await checkHash(match.txHash);
   }

@@ -132,6 +132,51 @@
     return match;
   }
 
+  function blockNumber(value) {
+    if (value == null || value === '') return null;
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'bigint') return Number(value);
+    var text = String(value).trim();
+    if (/^0x[0-9a-f]+$/i.test(text)) return parseInt(text, 16);
+    if (/^\d+$/.test(text)) return parseInt(text, 10);
+    return null;
+  }
+
+  function confirmationCount(txBlock, latestBlock) {
+    var tx = blockNumber(txBlock);
+    var latest = blockNumber(latestBlock);
+    if (tx == null || latest == null || latest < tx) return 0;
+    return latest - tx + 1;
+  }
+
+  /* Amount rule: one transfer >= the displayed total. The page shows the exact
+     amount to send. A larger transfer still counts. A smaller one does not. */
+  function verifyPayment(input) {
+    var expected = input && input.expected;
+    if (!expected) return { ok: false, reason: 'not-found' };
+    var required = input.requiredConfirmations == null ? 3 : Number(input.requiredConfirmations);
+    if (input.chainId != null && Number(input.chainId) !== Number(expected.chainId)) {
+      return { ok: false, reason: 'wrong-chain', confirmations: 0, required: required };
+    }
+    var judged = input.receipt ? verifyReceipt(input.receipt, expected) : judgeLog(input.log, expected);
+    if (!judged.ok) return judged;
+    var txBlock = input.txBlock != null ? input.txBlock : (input.receipt && input.receipt.blockNumber);
+    var have = confirmationCount(txBlock, input.latestBlock);
+    if (required > 0 && have < required) {
+      return {
+        ok: false,
+        reason: 'confirming',
+        confirmations: have,
+        required: required,
+        amount: judged.amount,
+        txHash: judged.txHash
+      };
+    }
+    judged.confirmations = have;
+    judged.required = required;
+    return judged;
+  }
+
   root.EVIE_USDC_VERIFY = {
     TRANSFER_TOPIC: TRANSFER_TOPIC,
     TRANSFER_SELECTOR: TRANSFER_SELECTOR,
@@ -145,6 +190,8 @@
     expectedForTotal: expectedForTotal,
     judgeLog: judgeLog,
     firstMatch: firstMatch,
-    verifyReceipt: verifyReceipt
+    verifyReceipt: verifyReceipt,
+    confirmationCount: confirmationCount,
+    verifyPayment: verifyPayment
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

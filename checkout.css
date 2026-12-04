@@ -1144,7 +1144,7 @@ body.checkout-page .under-card{margin:16px 0 8px;text-align:center}
   background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(18,8,16,.55));
   color:#fff6fb;text-align:left;cursor:pointer;position:relative;
 }
-.usdc-toggle-main{display:flex;align-items:center;gap:8px;min-width:0;padding-right:86px}
+.usdc-toggle-main{display:flex;align-items:center;gap:8px;min-width:0}
 .usdc-coin{width:22px;height:22px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(80,160,255,.45))}
 .usdc-title{font:700 15px/1.25 inherit}
 .usdc-new{

@@ -171,7 +171,6 @@
                   <span class="usdc-title">Pay with crypto · USDC on Base</span>
                   <span class="usdc-new">New</span>
                 </span>
-                <span class="usdc-test">TEST MODE</span>
               </button>
               <div class="usdc-body" id="usdcBody" hidden>
                 <ol class="usdc-steps" id="usdcSteps" aria-label="USDC payment steps">
@@ -183,7 +182,7 @@
                   <div class="usdc-amount-card">
                     <p class="usdc-product" id="usdcProduct">Your order</p>
                     <p class="usdc-amount-row"><strong id="usdcAmount">0.00 USDC</strong><button type="button" class="usdc-icon-btn" id="usdcCopyAmount" aria-label="Copy amount"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></p>
-                    <p class="usdc-quiet" id="usdcQuiet">= $0.00 · Base network</p>
+                    <p class="usdc-quiet" id="usdcQuiet">= $0.00 · Base</p>
                   </div>
                   <p class="usdc-warn">USDC on Base only. Other coins or networks will be lost.</p>
                   <div class="usdc-pay-card">
@@ -194,11 +193,10 @@
                     <button type="button" class="usdc-ghost" id="usdcManual">I’ll pay manually</button>
                     <p class="usdc-nowallet" id="usdcNoWallet" hidden>No wallet? Copy the address instead</p>
                     <p class="usdc-final">Crypto payments are final, no refunds or chargebacks.</p>
-                    <p class="usdc-testline" id="usdcTestLine">Test mode: don’t send real funds yet.</p>
                     <p class="usdc-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Confirmed on-chain, checked automatically</p>
                     <div class="usdc-status-row">
                       <p class="usdc-status is-wait" id="usdcStatus" role="status">Waiting for payment…</p>
-                      <a class="usdc-explorer" id="usdcExplorer" href="https://sepolia.basescan.org" target="_blank" rel="noopener noreferrer" hidden>View on BaseScan</a>
+                      <a class="usdc-explorer" id="usdcExplorer" href="https://basescan.org" target="_blank" rel="noopener noreferrer" hidden>View on BaseScan</a>
                     </div>
                     <label class="usdc-hash-label" for="usdcHash">Already sent it? Paste the transaction hash</label>
                     <div class="usdc-hash-row">
