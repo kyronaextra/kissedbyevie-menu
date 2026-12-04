@@ -62,8 +62,30 @@ function feedRank(node){
   return {pinned:node.classList.contains('is-pinned')?1:0,when:isNaN(when)?0:when};
 }
 
+function sameLink(a,b){
+  if(!a||!b)return false;
+  try{
+    var ua=new URL(a,location.origin);
+    var ub=new URL(b,location.origin);
+    var path=function(u){return (u.pathname||'/').replace(/\/+$/,'')||'/'};
+    return ua.protocol===ub.protocol&&ua.host===ub.host&&path(ua)===path(ub)&&ua.search===ub.search;
+  }catch(e){
+    return String(a).trim()===String(b).trim();
+  }
+}
+
 function render(posts, adminToken){
-  var kept=Array.from(list.querySelectorAll('article.feed-post[data-static="1"]'));
+  var liveLinks=posts.map(function(post){return post.link_url}).filter(Boolean);
+  var kept=Array.from(list.querySelectorAll('article.feed-post[data-static="1"]')).filter(function(node){
+    var a=node.querySelector('a.feed-link');
+    if(!a)return true;
+    return !liveLinks.some(function(href){return sameLink(href,a.href)});
+  });
+  kept.forEach(function(node){
+    var slot=node.querySelector('.feed-when time')||node.querySelector('.feed-when');
+    var formatted=fmtWhen(node.dataset.created);
+    if(slot&&formatted)slot.textContent=formatted;
+  });
   var nodes=[];
   list.replaceChildren();
   posts.forEach(post=>{
