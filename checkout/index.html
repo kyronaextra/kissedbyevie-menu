@@ -111,9 +111,9 @@
             <div class="screen-title-block">
               <span class="microcopy">02 / Pick your poison</span>
               <h2 id="payTitle">How to pay</h2>
-              <p>Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.</p>
+              <p id="payIntro">Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.</p>
             </div>
-            <ol class="pay-steps">
+            <ol class="pay-steps" id="paySteps">
               <li>Pick one method.</li>
               <li>Copy the handle or the amount, then send the total.</li>
               <li>Come back and add your payment screenshot.</li>
@@ -123,6 +123,7 @@
               <button type="button" class="payment-row" data-method="cashapp" data-select="cashapp" aria-pressed="false"><span class="pay-row-name">Cash App</span><span class="pay-row-friction">screenshot</span></button>
               <button type="button" class="payment-row" data-method="paypal" data-select="paypal" aria-pressed="false"><span class="pay-row-name">PayPal</span></button>
               <button type="button" class="payment-row" data-method="amazon_egift" data-select="amazon_egift" aria-pressed="false"><span class="pay-row-name">Amazon e-gift</span></button>
+              <button type="button" class="payment-row" data-method="usdc" data-select="usdc" aria-pressed="false"><span class="pay-row-name">Pay with USDC</span><span class="pay-row-friction">testnet</span></button>
             </div>
 
             <div class="payment-detail pay-panel is-on" data-method="venmo">
@@ -162,6 +163,16 @@
               <button type="button" class="icon-copy" id="copyAmazonAmount">Copy amount</button>
               <a class="btn-outline" id="openAmazon" href="#" target="_blank" rel="noopener noreferrer">Open Amazon</a>
               <p class="hint">Opens Amazon in a new tab so you can come back here. Choose the amount shown, paste the email in the recipient field, then send the confirmation or order number back.</p>
+            </div>
+            <div class="payment-detail pay-panel" data-method="usdc" hidden>
+              <div class="pay-title"><span>Pay with USDC</span><span class="pay-due live-total">$0.00</span></div>
+              <p class="usdc-testnet">Base Sepolia testnet only. This is not mainnet and it does not spend real USDC.</p>
+              <p class="usdc-final"><strong>All sales are final.</strong> USDC moves from your wallet to Evie’s wallet. This site never holds your keys or the funds, and the transfer cannot be reversed here.</p>
+              <ol class="pay-steps">
+                <li>Continue and leave the username where Evie can reach you.</li>
+                <li>Confirm you are 18 or older.</li>
+                <li>Connect a wallet and send the exact test amount. It includes a tiny unique remainder so the payment can be matched.</li>
+              </ol>
             </div>
           </section>
 
@@ -218,6 +229,33 @@
             <button type="button" class="ghost" id="copySummary" hidden>Copy summary</button>
           </section>
 
+          <section class="wizard-step" data-step="crypto" id="usdcCard" aria-labelledby="usdcTitle" hidden>
+            <div class="screen-title-block">
+              <span class="microcopy">04 / Base Sepolia</span>
+              <h2 id="usdcTitle">Pay with USDC</h2>
+              <p class="usdc-testnet">Testnet only. Chain id 84532. Real USDC on Base mainnet is refused.</p>
+            </div>
+            <p class="usdc-final"><strong>All sales are final.</strong> You send USDC from your own wallet. Evie cannot pull it back from this page.</p>
+            <label class="checkline" for="usdcAdult"><input id="usdcAdult" type="checkbox"><span>I confirm I am 18 or older.</span></label>
+            <label class="checkline" for="usdcFinal"><input id="usdcFinal" type="checkbox"><span>I understand all USDC sales are final.</span></label>
+            <div class="usdc-wallets" id="usdcWallets">
+              <button type="button" class="usdc-wallet" data-usdc-connect="metamask" disabled>MetaMask / browser wallet</button>
+              <button type="button" class="usdc-wallet" data-usdc-connect="phantom" disabled>Phantom</button>
+              <button type="button" class="usdc-wallet" data-usdc-connect="coinbase" disabled>Coinbase Wallet</button>
+              <button type="button" class="usdc-wallet" data-usdc-connect="walletconnect" disabled>WalletConnect</button>
+            </div>
+            <p class="hint" id="usdcAccount" hidden></p>
+            <button type="button" class="next" id="usdcCreate" disabled>Create test invoice</button>
+            <div id="usdcInvoice" hidden>
+              <p>Send exactly <strong id="usdcAmount">0</strong> USDC.</p>
+              <p>To <code id="usdcPayTo"></code></p>
+              <p class="hint">Token <code id="usdcToken"></code> on Base Sepolia. Expires <span id="usdcExpiry"></span>.</p>
+              <button type="button" class="next" id="usdcSend" disabled>Send exact USDC</button>
+            </div>
+            <p class="hint" id="usdcStatus" role="status"></p>
+            <p class="err" id="usdcError" role="alert" hidden></p>
+          </section>
+
           <section class="wizard-step confirm finish-state" data-step="confirm" id="confirmCard" aria-labelledby="confirmHeading" hidden>
             <img class="confirm-lips" src="/assets/stickers/lips.webp" alt="">
             <div class="microcopy" id="confirmBadge">Saved for review</div>
@@ -233,6 +271,8 @@
               <p class="confirm-meta" id="confirmNotes" hidden></p>
               <img class="confirm-shot" id="confirmShot" alt="Payment screenshot" hidden>
               <p class="confirm-meta" id="confirmProof"></p>
+              <p class="confirm-meta" id="confirmFinal" hidden>All sales are final.</p>
+              <a class="kbe-next" id="confirmDelivery" href="/checkout/receipt.html" hidden>Open receipt</a>
             </div>
             <p class="fine-row">I’ll confirm your order and deliver it as soon as I’ve verified your payment. <span>♡</span></p>
             <a class="kbe-next" href="/menu" id="backToMenu">Back to Menu</a>
@@ -249,7 +289,7 @@
           <div class="step-hint"><span class="heart-mark">♡</span><span id="bottomHint">Your treat is waiting</span></div>
         </div>
         <div id="payAgreementWrap" class="pay-agreement-wrap" hidden>
-          <label class="checkline" for="payAgreement"><input id="payAgreement" type="checkbox"><span>Nothing is charged until Evie confirms your total. <button type="button" class="btn-text" id="openAgreement">Read the agreement</button></span></label>
+          <label class="checkline" for="payAgreement"><input id="payAgreement" type="checkbox"><span><span id="payAgreementCopy">Nothing is charged until Evie confirms your total.</span> <button type="button" class="btn-text" id="openAgreement">Read the agreement</button></span></label>
         </div>
         <div class="actions">
           <button type="button" class="back" id="wizardBack" hidden>← Back</button>
@@ -315,7 +355,9 @@
 <script src="/checkout-catalog.js?v=20261203-sale-1"></script>
 <script src="/member-config.js"></script>
 <script src="/order-config.js"></script>
-<script src="/checkout.js?v=20261129-y3k-1"></script>
+<script src="/crypto-config.js?v=20261204-usdc-1"></script>
+<script src="/crypto-checkout.js?v=20261204-usdc-1"></script>
+<script src="/checkout.js?v=20261204-usdc-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 </body>
 </html>

@@ -633,6 +633,7 @@
     });
   }
   function onReturnedFromPay() {
+    if (state.method === 'usdc') return;
     if (state.submitted) return;
     if (!state.payReturnArmed) return;
     if (!state.payOpenedAt || Date.now() - state.payOpenedAt < 800) return;
@@ -641,12 +642,37 @@
     if (contactReady() && state.step !== 'confirm') goToStep('proof');
   }
   function knownMethod(next) {
+    if (next === 'usdc' || next === 'usdc_base') return 'usdc';
     if (next === 'cashapp' || next === 'paypal' || next === 'venmo' || next === 'amazon_egift') return next;
     if (next === 'amazon') return 'amazon_egift';
     return 'venmo';
   }
+  function syncPayCopy() {
+    const usdc = state.method === 'usdc';
+    const intro = $('payIntro');
+    if (intro) {
+      intro.textContent = usdc
+        ? 'USDC on Base Sepolia is a testnet wallet payment. Venmo, Cash App, PayPal, and Amazon stay available.'
+        : 'Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.';
+    }
+    const steps = $('paySteps');
+    if (steps) {
+      steps.innerHTML = usdc
+        ? '<li>Pick USDC.</li><li>Leave a username.</li><li>Confirm you are 18+ and that all sales are final, then send the exact test USDC amount.</li>'
+        : '<li>Pick one method.</li><li>Copy the handle or the amount, then send the total.</li><li>Come back and add your payment screenshot.</li>';
+    }
+    const copy = $('payAgreementCopy');
+    if (copy) {
+      copy.textContent = usdc
+        ? 'USDC is sent from my wallet. All sales are final.'
+        : 'Nothing is charged until Evie confirms your total.';
+    }
+  }
   function selectMethod(next) {
+    const previous = state.method;
     state.method = knownMethod(next);
+    if ((previous === 'usdc') !== (state.method === 'usdc') && $('payAgreement')) $('payAgreement').checked = false;
+    syncPayCopy();
     try { sessionStorage.setItem(METHOD_KEY, state.method); } catch (err) { /* private mode */ }
     document.querySelectorAll('.payment-tile, .payment-row, .pay-tile, .pay-card, .pay-panel, .payment-detail').forEach((card) => {
       const method = card.getAttribute('data-method');
@@ -724,12 +750,14 @@
     $('copySummary').hidden = !message;
   }
   function paymentMethodCode() {
+    if (state.method === 'usdc') return 'usdc_base';
     if (state.method === 'cashapp') return 'cash_app';
     if (state.method === 'paypal') return 'paypal';
     if (state.method === 'amazon_egift') return 'amazon_egift';
     return 'venmo';
   }
   function paymentBlurb() {
+    if (state.method === 'usdc') return 'USDC on Base Sepolia';
     if (state.method === 'cashapp') return 'Cash App ' + catalog.cashAppHandle;
     if (state.method === 'paypal') return 'PayPal';
     if (state.method === 'amazon_egift') return 'Pay By Amazon E-gift';
@@ -827,7 +855,9 @@
     if (amazonFee()) rows.push('<li><span>Amazon gift card fee</span><span>+$10</span></li>');
     list.innerHTML = rows.join('');
     $('confirmTotal').textContent = money(amount);
-    $('confirmPay').textContent = state.method === 'cashapp'
+    $('confirmPay').textContent = state.method === 'usdc'
+      ? 'Payment: USDC on Base Sepolia'
+      : state.method === 'cashapp'
       ? 'Payment: Cash App'
       : state.method === 'paypal'
         ? 'Payment: PayPal'
@@ -881,9 +911,52 @@
     goToStep('confirm');
   }
 
+  function showUsdcConfirm(receipt) {
+    const row = receipt || {};
+    state.submitted = true;
+    state.lastOrderId = row.order_id || state.lastOrderId || '';
+    showConfirm(true, 'The Base Sepolia transfer was verified.');
+    $('confirmHeading').innerHTML = 'Paid <span aria-hidden="true">♡</span>';
+    const membership = row.membership || {};
+    let lead = 'USDC payment recorded on Base Sepolia. All sales are final.';
+    if (membership.granted) {
+      lead += ' VIP is on the linked account. The private gallery still waits for the existing age review.';
+    } else if (membership.days > 0) {
+      lead += ' Open the receipt and sign in with this username to attach VIP to your account.';
+    }
+    $('confirmLead').textContent = lead;
+    const badge = $('confirmBadge');
+    if (badge) {
+      badge.classList.remove('is-warn');
+      badge.textContent = 'Paid on Base Sepolia';
+    }
+    const finalLine = $('confirmFinal');
+    if (finalLine) {
+      finalLine.hidden = false;
+      finalLine.textContent = 'All sales are final. This USDC transfer cannot be reversed from this page.';
+    }
+    const link = $('confirmDelivery');
+    if (link && row.delivery_url) {
+      link.hidden = false;
+      link.href = row.delivery_url;
+    }
+    const shot = $('confirmShot');
+    if (shot) {
+      shot.removeAttribute('src');
+      shot.hidden = true;
+    }
+    if ($('confirmProof')) {
+      $('confirmProof').textContent = row.tx_hash ? 'Transaction ' + row.tx_hash : 'Transaction verified.';
+    }
+  }
+
   async function submitOrder(event) {
     event.preventDefault();
     showError('');
+    if (state.method === 'usdc') {
+      goToStep('crypto');
+      return;
+    }
     const amount = total();
     const users = handles();
     if ($('checkoutWebsite').value) {
@@ -997,9 +1070,13 @@
   }
 
 
-  const STEPS = ['order', 'pay', 'contact', 'proof', 'confirm'];
-  const STEP_NAMES = {order:'Your bag', pay:'Payment', contact:'Your info', proof:'Payment proof', confirm:'All finished'};
-  const STEP_HINTS = {order:'Your treat is waiting', pay:'One payment option', contact:'Just one username', proof:'Almost finished', confirm:'Saved for review'};
+  function stepList() {
+    return state.method === 'usdc'
+      ? ['order', 'pay', 'contact', 'crypto', 'confirm']
+      : ['order', 'pay', 'contact', 'proof', 'confirm'];
+  }
+  const STEP_NAMES = {order:'Your bag', pay:'Payment', contact:'Your info', proof:'Payment proof', crypto:'USDC', confirm:'All finished'};
+  const STEP_HINTS = {order:'Your treat is waiting', pay:'One payment option', contact:'Just one username', proof:'Almost finished', crypto:'All sales are final', confirm:'Saved for review'};
   const STEP_LABELS = {order:'Looks good, next ♡', pay:'Continue to payment ♡', contact:'Next: payment proof →', proof:'Send my order ♡', confirm:''};
   const PROGRESS_KEY = 'evie-checkout-wizard-v1';
   const PROOF_KEY = 'evie-checkout-proof-v1';
@@ -1147,7 +1224,7 @@
       el.classList.toggle('is-on', on);
       el.hidden = !on;
     });
-    const idx = STEPS.indexOf(step);
+    const idx = stepList().indexOf(step);
     document.querySelectorAll('#wizardProgress .seg').forEach((seg, i) => {
       seg.classList.toggle('on', i <= idx && step !== 'confirm' ? i <= Math.min(idx, 3) : step === 'confirm' || i <= idx);
       if (step === 'confirm') seg.classList.add('on');
@@ -1162,6 +1239,7 @@
     const amount = total();
     if ($('nextLabel')) {
       if (step === 'order' || step === 'pay') $('nextLabel').textContent = 'Pay ' + money(amount);
+      else if (step === 'contact' && state.method === 'usdc') $('nextLabel').textContent = 'Next: USDC wallet';
       else $('nextLabel').textContent = STEP_LABELS[step] || '';
     }
     const nextArrow = document.querySelector('#nextBtn [aria-hidden="true"]');
@@ -1191,7 +1269,7 @@
     const contactOk = !!users.platform && ['telegram','snapchat','x','onlyfans','stripchat'].indexOf(users.platform) !== -1 && !!users.user && HANDLE_RE.test(users.user);
     const proofOk = !!state.proofFile && !!($('checkoutAdult') && $('checkoutAdult').checked) && !!($('checkoutFulfillment') && $('checkoutFulfillment').checked);
     if (next) {
-      next.hidden = step === 'proof' || step === 'confirm';
+      next.hidden = step === 'proof' || step === 'crypto' || step === 'confirm';
       let enabled = true;
       if (step === 'order') enabled = bagOk;
       if (step === 'pay') enabled = bagOk && !($('payAgreement') && !$('payAgreement').checked);
@@ -1205,11 +1283,12 @@
     persistProgress();
   }
   function goToStep(name, opts) {
-    const next = STEPS.indexOf(name) === -1 ? 'order' : name;
+    const next = stepList().indexOf(name) === -1 ? 'order' : name;
     if (state.submitted && next !== 'confirm' && !(opts && opts.edit)) return;
     state.step = next;
     showError('');
     updateWizardChrome();
+    if (next === 'crypto' && window.EvieUsdc && typeof window.EvieUsdc.onEnter === 'function') window.EvieUsdc.onEnter();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const on = document.querySelector('.wizard-step.is-on');
     if (on && !(opts && opts.silent)) {
@@ -1228,7 +1307,7 @@
     if (saved.promo && $('promoCode')) $('promoCode').value = String(saved.promo);
     if ($('checkoutAdult')) $('checkoutAdult').checked = !!saved.adult;
     if ($('checkoutFulfillment')) $('checkoutFulfillment').checked = !!saved.fulfillment;
-    const step = saved.step && STEPS.indexOf(saved.step) !== -1 ? saved.step : 'order';
+    const step = saved.step && stepList().indexOf(saved.step) !== -1 ? saved.step : 'order';
     if (step !== 'confirm') state.step = step;
   }
   function openVenmoPay() {
@@ -1267,8 +1346,12 @@
     }
     if (step === 'pay') {
       const agreed = $('payAgreement');
-      if (agreed && !agreed.checked) return stepError('pay', 'Check the box so I know you saw that nothing is charged until I confirm your total.');
-      openSelectedProvider();
+      if (agreed && !agreed.checked) {
+        return stepError('pay', state.method === 'usdc'
+          ? 'Confirm that USDC is sent from your wallet and all sales are final.'
+          : 'Check the box so I know you saw that nothing is charged until I confirm your total.');
+      }
+      if (state.method !== 'usdc') openSelectedProvider();
       goToStep('contact');
       return;
     }
@@ -1277,7 +1360,7 @@
       if (!users.platform || ['telegram','snapchat','x','onlyfans','stripchat'].indexOf(users.platform) === -1) return stepError('contact', 'Choose where I should find you.');
       if (!users.user) return stepError('contact', 'Enter your username so I can keep track of who’s paid.');
       if (!HANDLE_RE.test(users.user)) return stepError('contact', 'Usernames can use letters, numbers, @, periods, underscores, and hyphens.');
-      goToStep('proof');
+      goToStep(state.method === 'usdc' ? 'crypto' : 'proof');
     }
   }
 
@@ -1503,8 +1586,8 @@
     btn.addEventListener('click', () => setContact(btn.getAttribute('data-contact')));
   });
   if ($('wizardBack')) $('wizardBack').addEventListener('click', () => {
-    const idx = STEPS.indexOf(state.step);
-    if (idx > 0) goToStep(STEPS[idx - 1]);
+    const idx = stepList().indexOf(state.step);
+    if (idx > 0) goToStep(stepList()[idx - 1]);
   });
   if ($('nextBtn')) $('nextBtn').addEventListener('click', () => advanceFrom(state.step));
   if ($('removeProof')) $('removeProof').addEventListener('click', () => {
@@ -1568,6 +1651,21 @@
     setQty: setQty,
     addItem: addItem,
     summaryText: summaryText,
+    showUsdcConfirm: showUsdcConfirm,
+    orderPayload: () => {
+      const users = handles();
+      return {
+        request_id: state.requestId,
+        items: payableLines().map((line) => line.id ? {id: line.id, qty: line.qty} : {name: line.name, qty: line.qty}),
+        tip_cents: Math.round((Number(state.tip) || 0) * 100),
+        contact_platform: users.platform,
+        contact_handle: users.user,
+        notes: notesText().trim(),
+        promo_code: promoCodeForOrder(),
+        adult_confirmed: !!($('usdcAdult') && $('usdcAdult').checked),
+        sales_final_accepted: !!($('usdcFinal') && $('usdcFinal').checked)
+      };
+    },
     state: () => ({
       qty: Object.assign({}, state.qty),
       tip: state.tip,
