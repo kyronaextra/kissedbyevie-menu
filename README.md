@@ -1,4 +1,18 @@
-# Kissed by Evie — website and member accounts
+# Kissed by Evie
+
+A creator storefront with member accounts, private-gallery access controls, checkout requests and an admin workspace.
+
+The visual direction is unapologetic. The account and payment boundaries are explicit.
+
+## Guide
+
+- [Member authentication](#member-authentication)
+- [Private gallery](#daddy-members-private-gallery)
+- [Admin control room](#evie-admin-control-room)
+- [Checkout and deployment](#checkout-and-payment-screenshots)
+- [Telegram inbox](#personal-telegram-account--live-message-inbox-read-only)
+
+## Project
 
 Supabase project: cmjhecwwjoeqpcownkol
 Production website: https://kissedbyevie-menu.onrender.com/
@@ -90,7 +104,7 @@ Docs: https://supabase.com/docs/guides/auth/passwords
 ## Evie Admin Control Room
 
 - Private URL: https://kissedbyevie-menu.onrender.com/admin.html
-- Admin page is protected by a **manually assigned** Supabase Auth `app_metadata.evie_admin` role and email/password sign-in. The authenticator-app requirement was removed at the owner's request. Two verified accounts currently have the role; only those approved accounts can access the protected backend. Admin sessions are not persisted across browser restarts.
+- Admin page is protected by a **manually assigned** Supabase Auth `app_metadata.evie_admin` role and email/password sign-in. Authenticator-app verification is not currently required. Two verified accounts currently have the role; only those approved accounts can access the protected backend. Admin sessions are not persisted across browser restarts.
 - Protected backend: `evie-admin-api`; metadata registry, workflow drafts, read-only member overview and audit events.
 - Bots, agents, Docker services and automations are **references/drafts** until a real backend worker is separately connected. No credentials or Docker commands run in browser code.
 - Setup and admin-role activation instructions: [docs/ADMIN_CONTROL_ROOM.md](docs/ADMIN_CONTROL_ROOM.md).
@@ -106,7 +120,7 @@ The browser only calls `evie-order-request` with the publishable key. The servic
 
 If the function or migration is not deployed, checkout shows that the order was not saved.
 
-After merge, from this repo with the Supabase CLI logged into project `cmjhecwwjoeqpcownkol`:
+For backend deployment, run from this repo with the Supabase CLI logged into project `cmjhecwwjoeqpcownkol`:
 
 ```bash
 supabase link --project-ref cmjhecwwjoeqpcownkol
