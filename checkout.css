@@ -1100,6 +1100,18 @@ body.checkout-page .under-card{margin:16px 0 8px;text-align:center}
 .checkout-page .wizard-top{
   padding:10px 16px 8px;
 }
+.usdc-testnet{margin:0 0 8px;color:#ffd0ea;font-size:14px;line-height:1.4}
+.usdc-final{margin:0 0 12px;color:#ffe6f3;font-size:15px;line-height:1.45}
+.usdc-wallets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.usdc-wallet,.usdc-card #usdcCreate,.usdc-card #usdcSend{min-height:44px}
+.usdc-wallet{
+  width:100%;padding:10px 12px;border-radius:14px;border:1px solid #c38cab91;
+  background:#ffffff14;color:#ffe6f3;font:700 14px/1.2 inherit;cursor:pointer;
+}
+.usdc-wallet:disabled,#usdcCreate:disabled,#usdcSend:disabled{opacity:.45;cursor:not-allowed}
+#usdcCard .next{width:100%;margin:8px 0}
+#usdcCard code{word-break:break-all}
+#confirmDelivery{display:inline-flex;margin-top:12px}
 .checkout-page .top-label{
   font:700 13px/1.35 inherit;
   color:#ffe6f3;

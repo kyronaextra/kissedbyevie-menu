@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>USDC receipt | Kissed by Evie</title>
+  <link rel="stylesheet" href="/checkout.css?v=20261204-usdc-1">
+  <style>
+    body{margin:0;background:#140910;color:#ffe6f3;font:16px/1.5 Outfit,sans-serif}
+    main{width:min(560px,calc(100% - 32px));margin:32px auto 64px}
+    a{color:#ffd0ea}
+    code{word-break:break-all}
+    button{min-height:44px;margin-top:12px}
+  </style>
+</head>
+<body>
+<main>
+  <p class="usdc-testnet">Base Sepolia testnet</p>
+  <h1>USDC receipt</h1>
+  <p class="usdc-final"><strong>All sales are final.</strong></p>
+  <p id="receiptStatus">Loading…</p>
+  <p id="receiptAmount"></p>
+  <p id="receiptTx"></p>
+  <p id="receiptMember"></p>
+  <p><a id="receiptAccount" href="/account.html">Account</a></p>
+  <button type="button" id="receiptClaim" hidden>Attach this purchase to my signed-in account</button>
+  <p id="receiptError" role="alert"></p>
+</main>
+<script src="/member-config.js"></script>
+<script src="/crypto-config.js?v=20261204-usdc-1"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var invoice = params.get('invoice') || '';
+  var token = params.get('token') || '';
+  var cfg = window.EVIE_USDC || {};
+  function text(id, value) { var el = document.getElementById(id); if (el) el.textContent = value || ''; }
+  function session() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem('sb-cmjhecwwjoeqpcownkol-auth-token') || '');
+      return parsed.access_token || '';
+    } catch (err) { return ''; }
+  }
+  function headers() {
+    var out = {'content-type': 'application/json'};
+    if (window.EVIE_SUPABASE_PUBLISHABLE_KEY) out.apikey = window.EVIE_SUPABASE_PUBLISHABLE_KEY;
+    var jwt = session();
+    if (jwt) out['x-evie-session'] = jwt;
+    return out;
+  }
+  function show(data) {
+    text('receiptStatus', 'Status: ' + (data.status || 'unknown'));
+    text('receiptAmount', data.amount_display ? data.amount_display + ' USDC' : '');
+    var tx = document.getElementById('receiptTx');
+    if (tx) {
+      tx.textContent = '';
+      if (data.tx_hash) {
+        var link = document.createElement('a');
+        link.href = (cfg.explorerTx || 'https://sepolia.basescan.org/tx/') + data.tx_hash;
+        link.rel = 'noopener noreferrer';
+        link.textContent = data.tx_hash;
+        tx.appendChild(link);
+      }
+    }
+    var membership = data.membership || {};
+    if (membership.granted) {
+      text('receiptMember', 'VIP is on the linked account' + (membership.expires_at ? ' through ' + membership.expires_at : '') + '. The private gallery still uses the existing age review.');
+    } else if (membership.days > 0) {
+      text('receiptMember', 'Sign in, then attach this purchase to that account. The age checkbox does not verify age for the private gallery.');
+      var claim = document.getElementById('receiptClaim');
+      if (claim && session()) claim.hidden = false;
+    }
+  }
+  async function load() {
+    if (!invoice || !token) {
+      text('receiptStatus', 'This receipt link is missing its invoice.');
+      return;
+    }
+    var response = await fetch(cfg.apiUrl + '?invoice=' + encodeURIComponent(invoice) + '&token=' + encodeURIComponent(token), {headers: headers()});
+    var data = await response.json().catch(function () { return null; });
+    if (!response.ok || !data || data.ok !== true) {
+      text('receiptStatus', (data && data.error) || 'Receipt not found.');
+      return;
+    }
+    show(data);
+    var claim = document.getElementById('receiptClaim');
+    if (claim) claim.addEventListener('click', async function () {
+      var result = await fetch(cfg.apiUrl, {method: 'POST', headers: headers(), body: JSON.stringify({action: 'claim', invoice_id: invoice, access_token: token})});
+      var body = await result.json().catch(function () { return null; });
+      if (!result.ok || !body || body.ok !== true) {
+        text('receiptError', (body && body.error) || 'The purchase was not attached.');
+        return;
+      }
+      show(body);
+      claim.hidden = true;
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

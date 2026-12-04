@@ -10,3 +10,8 @@ verify_jwt = false
 # Homepage live check. No user session; the function returns only live/offline.
 [functions.evie-stripchat-status]
 verify_jwt = false
+
+# Base Sepolia USDC invoices. Buyers do not have a Supabase session.
+# The function checks an invoice access token itself. No service-role key in the browser.
+[functions.evie-usdc-checkout]
+verify_jwt = false
