@@ -57,12 +57,20 @@ async function loadPosts(){
   return posts.map(p=>({...p,photos:byPost[p.id]||[]}));
 }
 
+function feedRank(node){
+  var when=Date.parse(node.dataset.created||'');
+  return {pinned:node.classList.contains('is-pinned')?1:0,when:isNaN(when)?0:when};
+}
+
 function render(posts, adminToken){
+  var kept=Array.from(list.querySelectorAll('article.feed-post[data-static="1"]'));
+  var nodes=[];
   list.replaceChildren();
   posts.forEach(post=>{
     const art=document.createElement('article');
     art.className='feed-post'+(post.pinned?' is-pinned':'');
     art.dataset.id=post.id;
+    if(post.created_at)art.dataset.created=post.created_at;
     const head=document.createElement('header');head.className='feed-post-head';
     const av=document.createElement('img');av.className='feed-avatar';av.src='/assets/photos/evie-gallery-15.webp';av.alt='';av.width=42;av.height=42;
     const by=document.createElement('div');by.className='feed-byline';
@@ -131,8 +139,15 @@ function render(posts, adminToken){
       });
       row.append(del,also);art.append(row);
     }
-    list.append(art);
+    nodes.push(art);
   });
+  kept.forEach(function(node){nodes.push(node)});
+  nodes.sort(function(a,b){
+    var ra=feedRank(a),rb=feedRank(b);
+    if(ra.pinned!==rb.pinned)return rb.pinned-ra.pinned;
+    return rb.when-ra.when;
+  });
+  nodes.forEach(function(node){list.append(node)});
 }
 
 async function feedCall(token, method, payload, files){

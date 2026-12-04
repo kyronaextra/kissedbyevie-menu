@@ -125,5 +125,15 @@
 .feed-when{margin:2px 0 0;font:500 12px/1.2 var(--font-sans);color:var(--color-muted)}
 .feed-post-head .pin-flag{margin:0 0 0 auto}
 .feed-post .body{margin:0 0 12px;white-space:pre-wrap;font-size:1.05rem;line-height:1.5}
+.feed-post .feed-title{
+  margin:0 0 8px;
+  font-family:"Instrument Serif",Georgia,"Times New Roman",serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.35rem,4.6vw,1.7rem);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  color:#ffe6f3;
+}
 .feed-photos img{width:100%;height:auto;border-radius:14px;display:block;object-fit:cover;max-height:520px}
 .feed-sticker{display:none} /* decorative stickers stay off the feed layout */
