@@ -96,7 +96,7 @@
   }
   function methodFromParam(value) {
     const method = String(value || '').trim().toLowerCase();
-    if (method === 'venmo' || method === 'cashapp' || method === 'paypal') return method;
+    if (method === 'venmo' || method === 'cashapp' || method === 'paypal' || method === 'usdc') return method;
     if (method === 'amazon' || method === 'amazon_egift') return 'amazon_egift';
     return '';
   }
@@ -229,7 +229,7 @@
     if (urlMethod) state.method = urlMethod;
     else {
       const savedMethod = sessionStorage.getItem(METHOD_KEY);
-      if (savedMethod === 'venmo' || savedMethod === 'cashapp' || savedMethod === 'paypal' || savedMethod === 'amazon_egift') state.method = savedMethod;
+      if (savedMethod === 'venmo' || savedMethod === 'cashapp' || savedMethod === 'paypal' || savedMethod === 'amazon_egift' || savedMethod === 'usdc') state.method = savedMethod;
     }
     const savedTip = Number(sessionStorage.getItem(TIP_KEY));
     if (Number.isFinite(savedTip) && savedTip > 0) state.tip = Math.min(catalog.maxTip, savedTip);
@@ -470,6 +470,12 @@
     const amazonAmount = $('amazonAmount');
     if (amazonAmount) amazonAmount.textContent = money(amount);
     document.querySelectorAll('.live-total').forEach((node) => { node.textContent = money(amount); });
+    if (window.EVIE_USDC_UI && window.EVIE_USDC_UI.sync) {
+      window.EVIE_USDC_UI.sync({
+        usd: amount,
+        lines: payableLines().map((line) => ({ name: line.name, qty: line.qty }))
+      });
+    }
     const feeLine = $('amazonFeeLine');
     if (feeLine) feeLine.hidden = amazonFee() <= 0;
     const aside = $('summaryAside');
@@ -641,7 +647,7 @@
     if (contactReady() && state.step !== 'confirm') goToStep('proof');
   }
   function knownMethod(next) {
-    if (next === 'cashapp' || next === 'paypal' || next === 'venmo' || next === 'amazon_egift') return next;
+    if (next === 'cashapp' || next === 'paypal' || next === 'venmo' || next === 'amazon_egift' || next === 'usdc') return next;
     if (next === 'amazon') return 'amazon_egift';
     return 'venmo';
   }
@@ -657,6 +663,13 @@
       if (card.classList.contains('pay-panel') || card.classList.contains('payment-detail')) card.hidden = !on;
       if (card.hasAttribute('aria-pressed')) card.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var usdcTile = $('usdcPay');
+    var usdcBody = $('usdcBody');
+    var usdcToggle = usdcTile && usdcTile.querySelector('.usdc-toggle');
+    var usdcOn = state.method === 'usdc';
+    if (usdcBody) usdcBody.hidden = !usdcOn;
+    if (usdcToggle) usdcToggle.setAttribute('aria-expanded', usdcOn ? 'true' : 'false');
+    if (window.EVIE_USDC_UI && window.EVIE_USDC_UI.onMethod) window.EVIE_USDC_UI.onMethod(usdcOn);
     renderAmount();
     renderSelected();
     persistProgress();
@@ -727,12 +740,14 @@
     if (state.method === 'cashapp') return 'cash_app';
     if (state.method === 'paypal') return 'paypal';
     if (state.method === 'amazon_egift') return 'amazon_egift';
+    if (state.method === 'usdc') return 'usdc';
     return 'venmo';
   }
   function paymentBlurb() {
     if (state.method === 'cashapp') return 'Cash App ' + catalog.cashAppHandle;
     if (state.method === 'paypal') return 'PayPal';
     if (state.method === 'amazon_egift') return 'Pay By Amazon E-gift';
+    if (state.method === 'usdc') return 'USDC on Base';
     return 'Venmo ' + catalog.venmoHandle;
   }
   function summaryText() {
@@ -745,6 +760,17 @@
     if (users.telegram) who.push('Telegram: ' + users.telegram);
     if (users.x) who.push('X: ' + users.x);
     const note = notesText().trim();
+    if (state.method === 'usdc') {
+      return [
+        'Kissed by Evie checkout',
+        lines.join('\n') || 'No priced items',
+        'Amount: ' + money(total()),
+        'Payment: USDC on Base',
+        who.join('\n'),
+        note ? 'Notes: ' + note : '',
+        'On-chain receipt is the proof. This note is not a payment confirmation.'
+      ].filter(Boolean).join('\n');
+    }
     return [
       'Kissed by Evie checkout',
       lines.join('\n') || 'No priced items',
@@ -833,7 +859,9 @@
         ? 'Payment: PayPal'
         : state.method === 'amazon_egift'
           ? 'Payment: Amazon E-gift'
-          : 'Payment: Venmo';
+          : state.method === 'usdc'
+            ? 'Payment: USDC on Base'
+            : 'Payment: Venmo';
     const memoEl = $('confirmMemo');
     memoEl.hidden = !state.memo;
     memoEl.textContent = state.memo ? 'Memo: ' + state.memo : '';
