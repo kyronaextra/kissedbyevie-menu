@@ -155,6 +155,7 @@ function checkoutPayment(value: unknown) {
   if (raw === "venmo") return "venmo";
   if (raw === "paypal") return "paypal";
   if (raw === "amazon_egift" || raw === "amazon") return "amazon_egift";
+  if (raw === "usdc") return "usdc";
   return "";
 }
 
@@ -162,6 +163,7 @@ function paymentName(payment: string) {
   if (payment === "cash_app") return "Cash App";
   if (payment === "paypal") return "PayPal";
   if (payment === "amazon_egift") return "Amazon e-gift";
+  if (payment === "usdc") return "USDC";
   return "Venmo";
 }
 
@@ -287,7 +289,7 @@ async function handleCheckout(bodyText: string, file: Blob | null, origin: strin
   if (b.adult_confirmed !== true) return response({ok: false, error: "18+ confirmation required"}, 400, origin);
   if (!uuidRe.test(b.request_id || "")) return response({ok: false, error: "Invalid request ID"}, 400, origin);
   const payment = checkoutPayment(b.payment_method);
-  if (!payment) return response({ok: false, error: "Choose Venmo, Cash App, PayPal, or Amazon e-gift"}, 400, origin);
+  if (!payment) return response({ok: false, error: "Choose Venmo, Cash App, PayPal, Amazon e-gift, or USDC"}, 400, origin);
   const allowedPlatforms = ["telegram", "snapchat", "x", "onlyfans", "stripchat"] as const;
   const requestedPlatform = typeof b.contact_platform === "string" ? b.contact_platform.trim().toLowerCase() : "";
   const platformOk = (allowedPlatforms as readonly string[]).includes(requestedPlatform) ? requestedPlatform : "";

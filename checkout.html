@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100712">
-  <meta name="description" content="Kissed by Evie checkout. Choose items, pay with Venmo, Cash App, PayPal, or an Amazon e-gift, and send a payment screenshot.">
+  <meta name="description" content="Kissed by Evie checkout. Choose items, pay with Venmo, Cash App, PayPal, an Amazon e-gift, or USDC on Base, and send payment proof.">
   <title>Checkout | Kissed by Evie</title>
   <link rel="canonical" href="https://kissedbyevie-menu.onrender.com/checkout">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/site-nav.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/y3k.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/brand.css?v=20261121-clean-2">
-  <link rel="stylesheet" href="/checkout.css?v=20261203-refresh-1">
+  <link rel="stylesheet" href="/checkout.css?v=20261204-usdc-1">
   <link rel="stylesheet" href="/readable.css?v=20261129-y3k-1">
   <link rel="stylesheet" href="/clean.css?v=20261203-lux-1">
 </head>
@@ -111,18 +111,20 @@
             <div class="screen-title-block">
               <span class="microcopy">02 / Pick your poison</span>
               <h2 id="payTitle">How to pay</h2>
-              <p>Venmo, Cash App, PayPal, or an Amazon e-gift. Same total either way.</p>
+              <p>Venmo, Cash App, PayPal, an Amazon e-gift, or USDC on Base. Same total either way.</p>
             </div>
             <ol class="pay-steps">
               <li>Pick one method.</li>
               <li>Copy the handle or the amount, then send the total.</li>
-              <li>Come back and add your payment screenshot.</li>
+              <li>For USDC, pay from your wallet on this page, or copy the address and amount.</li>
+              <li>Come back and add your payment screenshot. USDC buyers also send the transaction link on Telegram.</li>
             </ol>
             <div class="payment-rows" id="paymentGrid" role="radiogroup" aria-label="Payment method">
               <button type="button" class="payment-row active" data-method="venmo" data-select="venmo" aria-pressed="true"><span class="pay-row-name">Venmo</span><span class="pay-row-friction">screenshot</span></button>
               <button type="button" class="payment-row" data-method="cashapp" data-select="cashapp" aria-pressed="false"><span class="pay-row-name">Cash App</span><span class="pay-row-friction">screenshot</span></button>
               <button type="button" class="payment-row" data-method="paypal" data-select="paypal" aria-pressed="false"><span class="pay-row-name">PayPal</span></button>
               <button type="button" class="payment-row" data-method="amazon_egift" data-select="amazon_egift" aria-pressed="false"><span class="pay-row-name">Amazon e-gift</span></button>
+              <button type="button" class="payment-row" data-method="usdc" data-select="usdc" aria-pressed="false"><span class="pay-row-name">Pay with USDC</span><span class="pay-row-friction">wallet</span></button>
             </div>
 
             <div class="payment-detail pay-panel is-on" data-method="venmo">
@@ -163,6 +165,42 @@
               <a class="btn-outline" id="openAmazon" href="#" target="_blank" rel="noopener noreferrer">Open Amazon</a>
               <p class="hint">Opens Amazon in a new tab so you can come back here. Choose the amount shown, paste the email in the recipient field, then send the confirmation or order number back.</p>
             </div>
+            <div class="payment-detail pay-panel" data-method="usdc" id="usdcPanel" hidden>
+              <div class="pay-title"><span>Pay with USDC</span><span class="pay-due" id="usdcAmount">0.00 USDC</span></div>
+              <p class="usdc-test-banner" id="usdcTestBanner">TEST MODE. This checkout is on Base Sepolia. Payments here are testnet USDC, not real money.</p>
+              <p class="usdc-notice" id="usdcNotice">Crypto payments are final and cannot be reversed. Send USDC on Base only. ETH, or USDC on any other network, will not complete this order.</p>
+              <p>Send <strong id="usdcAmountInline">0.00 USDC</strong> from your own wallet to this merchant address. The address is part of the site. It is not something you type in.</p>
+              <div class="usdc-pay-grid">
+                <div class="usdc-qr-wrap">
+                  <canvas id="usdcQrCanvas" width="180" height="180" aria-label="QR code for a USDC transfer to the merchant wallet"></canvas>
+                </div>
+                <div class="usdc-pay-copy">
+                  <span class="field-label">Merchant wallet</span>
+                  <code id="usdcMerchant" class="usdc-address"></code>
+                  <p class="usdc-chain" id="usdcChain"></p>
+                  <div class="usdc-actions">
+                    <button type="button" class="pay-copy" id="usdcCopyAddress">Copy address</button>
+                    <button type="button" class="pay-copy" id="usdcCopyAmount">Copy amount</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint" id="usdcQrHint">Add an item to see the exact USDC amount and payment QR code.</p>
+              <div class="usdc-wallet">
+                <button type="button" class="btn-outline" id="usdcConnect">Connect wallet</button>
+                <button type="button" class="btn-outline" id="usdcSend" disabled>Send USDC</button>
+                <p class="usdc-account" id="usdcAccount" hidden></p>
+                <label class="checkline" for="usdcFinal"><input id="usdcFinal" type="checkbox"><span id="usdcFinalText">I understand this is testnet USDC and that crypto payments are final.</span></label>
+              </div>
+              <div class="usdc-manual">
+                <label class="field-label" for="usdcTxHash">Already sent it? Paste the transaction hash</label>
+                <div class="input-wrapper"><input id="usdcTxHash" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x… or a Basescan link"></div>
+                <button type="button" class="btn-outline" id="usdcCheck">Confirm on-chain</button>
+              </div>
+              <p class="usdc-status" id="usdcStatus" role="status"></p>
+              <p class="usdc-explorer" id="usdcExplorer" hidden></p>
+              <p class="usdc-telegram" id="usdcTelegram" hidden></p>
+              <p class="hint">After the transfer is confirmed, send your transaction link to <a href="https://t.me/eviesquirts" target="_blank" rel="noopener noreferrer">Telegram t.me/eviesquirts</a> to receive your content.</p>
+            </div>
           </section>
 
           <section class="wizard-step" data-step="contact" id="contactCard" aria-labelledby="enterTitle" hidden>
@@ -199,6 +237,7 @@
               <span class="microcopy">04 / Almost done</span>
               <h2 id="uploadTitle">Paid? Send me the proof <span>♡</span></h2>
               <p>Add your payment screenshot below.</p>
+              <p class="hint" id="usdcProofNote" hidden>USDC is confirmed on the payment step. Send the transaction link to <a href="https://t.me/eviesquirts" target="_blank" rel="noopener noreferrer">Telegram t.me/eviesquirts</a> to receive your content. A screenshot is still required if you want this form to save the order.</p>
             </div>
             <label class="upload-zone" id="uploadBox">
               <input id="proofInput" type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*" aria-required="true">
@@ -249,7 +288,7 @@
           <div class="step-hint"><span class="heart-mark">♡</span><span id="bottomHint">Your treat is waiting</span></div>
         </div>
         <div id="payAgreementWrap" class="pay-agreement-wrap" hidden>
-          <label class="checkline" for="payAgreement"><input id="payAgreement" type="checkbox"><span>Nothing is charged until Evie confirms your total. <button type="button" class="btn-text" id="openAgreement">Read the agreement</button></span></label>
+          <label class="checkline" for="payAgreement"><input id="payAgreement" type="checkbox"><span><span id="payAgreementText">Nothing is charged until Evie confirms your total.</span> <button type="button" class="btn-text" id="openAgreement">Read the agreement</button></span></label>
         </div>
         <div class="actions">
           <button type="button" class="back" id="wizardBack" hidden>← Back</button>
@@ -263,6 +302,7 @@
     <dialog class="agreement-sheet" id="agreementSheet">
       <h2>Before you pay</h2>
       <p>Nothing is charged until Evie confirms your total.</p>
+      <p>USDC is different. Once you confirm a transfer in your wallet, that crypto payment is final.</p>
       <p>Your order is reviewed before it is confirmed. I’ll check the items, the total, and payment, then deliver once that’s verified.</p>
       <p><a href="/fulfillment.html" target="_blank" rel="noopener noreferrer">Read the full fulfillment terms</a></p>
       <button type="button" class="next" id="closeAgreement">Got it</button>
@@ -315,7 +355,11 @@
 <script src="/checkout-catalog.js?v=20261203-sale-1"></script>
 <script src="/member-config.js"></script>
 <script src="/order-config.js"></script>
-<script src="/checkout.js?v=20261129-y3k-1"></script>
+<script src="/usdc-config.js?v=20261204-usdc-1"></script>
+<script src="/usdc-verify.js?v=20261204-usdc-1"></script>
+<script src="/vendor/qrcode.js?v=20261204-usdc-1"></script>
+<script src="/checkout.js?v=20261204-usdc-1"></script>
+<script src="/usdc-checkout.js?v=20261204-usdc-1"></script>
 <script src="/site-nav.js?v=20261121-clean-1"></script>
 </body>
 </html>

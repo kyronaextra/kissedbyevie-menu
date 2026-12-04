@@ -96,7 +96,7 @@
   }
   function methodFromParam(value) {
     const method = String(value || '').trim().toLowerCase();
-    if (method === 'venmo' || method === 'cashapp' || method === 'paypal') return method;
+    if (method === 'venmo' || method === 'cashapp' || method === 'paypal' || method === 'usdc') return method;
     if (method === 'amazon' || method === 'amazon_egift') return 'amazon_egift';
     return '';
   }
@@ -229,7 +229,7 @@
     if (urlMethod) state.method = urlMethod;
     else {
       const savedMethod = sessionStorage.getItem(METHOD_KEY);
-      if (savedMethod === 'venmo' || savedMethod === 'cashapp' || savedMethod === 'paypal' || savedMethod === 'amazon_egift') state.method = savedMethod;
+      if (savedMethod === 'venmo' || savedMethod === 'cashapp' || savedMethod === 'paypal' || savedMethod === 'amazon_egift' || savedMethod === 'usdc') state.method = savedMethod;
     }
     const savedTip = Number(sessionStorage.getItem(TIP_KEY));
     if (Number.isFinite(savedTip) && savedTip > 0) state.tip = Math.min(catalog.maxTip, savedTip);
@@ -477,6 +477,7 @@
     const summaryTotal = $('summaryTotal');
     if (summaryTotal) summaryTotal.textContent = money(amount);
     updateSubmitState();
+    if (window.EvieUsdc && window.EvieUsdc.sync) window.EvieUsdc.sync();
   }
   let catalogReady = false;
   let catalogOpen = true;
@@ -641,7 +642,7 @@
     if (contactReady() && state.step !== 'confirm') goToStep('proof');
   }
   function knownMethod(next) {
-    if (next === 'cashapp' || next === 'paypal' || next === 'venmo' || next === 'amazon_egift') return next;
+    if (next === 'cashapp' || next === 'paypal' || next === 'venmo' || next === 'amazon_egift' || next === 'usdc') return next;
     if (next === 'amazon') return 'amazon_egift';
     return 'venmo';
   }
@@ -727,12 +728,17 @@
     if (state.method === 'cashapp') return 'cash_app';
     if (state.method === 'paypal') return 'paypal';
     if (state.method === 'amazon_egift') return 'amazon_egift';
+    if (state.method === 'usdc') return 'usdc';
     return 'venmo';
   }
   function paymentBlurb() {
     if (state.method === 'cashapp') return 'Cash App ' + catalog.cashAppHandle;
     if (state.method === 'paypal') return 'PayPal';
     if (state.method === 'amazon_egift') return 'Pay By Amazon E-gift';
+    if (state.method === 'usdc') {
+      const current = window.USDC_CHECKOUT && window.USDC_CHECKOUT.activeNetwork && window.USDC_CHECKOUT.activeNetwork();
+      return current ? 'USDC on ' + current.name : 'USDC on Base';
+    }
     return 'Venmo ' + catalog.venmoHandle;
   }
   function summaryText() {
@@ -833,7 +839,9 @@
         ? 'Payment: PayPal'
         : state.method === 'amazon_egift'
           ? 'Payment: Amazon E-gift'
-          : 'Payment: Venmo';
+          : state.method === 'usdc'
+            ? 'Payment: ' + paymentBlurb()
+            : 'Payment: Venmo';
     const memoEl = $('confirmMemo');
     memoEl.hidden = !state.memo;
     memoEl.textContent = state.memo ? 'Memo: ' + state.memo : '';
@@ -1249,6 +1257,7 @@
     openPayInNewTab(catalog.amazonUrl);
   }
   function openSelectedProvider() {
+    if (state.method === 'usdc') return;
     if (state.method === 'venmo') { openVenmoPay(); return; }
     if (state.method === 'cashapp') { openCashPay(); return; }
     if (state.method === 'paypal') { openPaypalPay(); return; }
