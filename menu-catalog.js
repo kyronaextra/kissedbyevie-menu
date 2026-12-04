@@ -37,12 +37,12 @@ const products=[
   {section:'FaceTime',name:'Sexting · 10 Minutes',price:55,unit:'text only',tier:'mid',image:'/assets/photos/evie-menu-05.jpg',
    description:'Sexting starting at $55 for 10 mins.'},
   {section:'VIP',name:'VIP 1 Month',price:150,group:'membership',tier:'hero',mark:'Membership',image:'/assets/photos/evie-lace-2.webp',alt:'Evie lying down in pink lace',
-   description:'One month. Priority messages, casual FaceTimes, and me actually replying. Renews at $60/month.',
-   features:['One month of VIP','The 900+ vault','Priority messages and calls','Renews at $60/month'],
+   description:'One month. Priority messages, casual FaceTimes, and me actually replying.',
+   features:['One month of VIP','The 900+ vault','Priority messages and calls'],
    rule:FACE_TIME_RULE},
   {section:'VIP',name:'VIP 3 Months',price:300,group:'membership',tier:'hero',mark:'Best value',image:'/assets/photos/evie-featured-02.jpg',
-   description:'Three months for $300, then $60/month.',
-   features:['Three months of VIP','The 900+ vault','Priority messages and calls','Then $60/month'],
+   description:'Three months for $300.',
+   features:['Three months of VIP','The 900+ vault','Priority messages and calls'],
    rule:FACE_TIME_RULE},
   {section:'VIP',name:'1 Month GFE',price:70,group:'membership',tier:'hero',image:'/assets/photos/evie-gallery-18.webp',
    description:'1 Month GFE. Priority replies, daily content, casual calls.',
@@ -53,7 +53,7 @@ const notes={
   Bundles:['Every delivery also comes with your free OnlyFans link.'],
   Customs:['Customs starting at $75, subject to discount or extra charges. Give me a real idea and I’ll get into it. Nothing starts until I agree.'],
   FaceTime:[FACE_TIME_RULE,'Live things get scheduled with me. I confirm the time before you pay. Don’t send money for a live without a confirmed time.'],
-  VIP:['1 Month is $150. Renews at $60/month.',FACE_TIME_RULE]
+  VIP:['1 Month is $150.',FACE_TIME_RULE]
 };
 const root=document.getElementById('boutiqueCatalog');
 if(!root)return;
